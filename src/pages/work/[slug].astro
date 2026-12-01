@@ -17,7 +17,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'Article', headline:
 <Base title={`${c.client} Case Study | VSM Marketing`} description={`${c.client}, ${c.city}: ${c.result}. ${c.challenge.split('.')[0]}.`} schema={schema}>
   <section class="sub-hero dark">
     <p class="crumb"><a href="/">Home</a> / <a href="/work/">Work</a> / {c.category}</p>
-    <h1 transition:name={`case-${c.slug}`}>{c.client}</h1>
+    <h1>{c.client}</h1>
     <p class="lead">{c.sector}, {c.city}. {c.result}.</p>
     <div class="tag-list">{c.services.map((x) => <span>{x}</span>)}</div>
   </section>

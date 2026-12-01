@@ -46,7 +46,7 @@ const crumbs = parts.length ? { '@context': 'https://schema.org', '@type': 'Brea
 const noindex = Astro.url.pathname.startsWith('/404');
 ---
 <!DOCTYPE html>
-<html lang="en-IN" data-home={home ? '1' : undefined}>
+<html transition:animate="none" lang="en-IN" data-home={home ? '1' : undefined}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -73,6 +73,10 @@ const noindex = Astro.url.pathname.startsWith('/404');
   <script is:inline>
     (function () {
       var d = document.documentElement; d.classList.add('js');
+      // Page changes are covered by our own VSM curtain (#page-loader), so the browser's View Transition snapshot
+      // (slow with playing reels/WebGL) is switched off and Astro swaps pages directly.
+      try { delete Document.prototype.startViewTransition; } catch (e) {}
+      try { document.startViewTransition = undefined; } catch (e) {}
       try {
         var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
         // splash only on the homepage, on every full load or refresh
@@ -92,14 +96,15 @@ const noindex = Astro.url.pathname.startsWith('/404');
       </script>
     </>
   )}
-  <ClientRouter />
+  <ClientRouter fallback="swap" />
 </head>
 <body>
   <a href="#main" class="skip">Skip to content</a>
   <Splash />
   <div class="progress" aria-hidden="true"></div>
   <Header />
-  <main id="main" transition:name="main">
+  <div id="page-loader" transition:persist aria-hidden="true"><img src="/vsm-logo.svg" alt="" width="150" height="75" /><i></i></div>
+  <main id="main" transition:animate="none">
     <slot />
   </main>
   <Footer map={home} />

@@ -9,9 +9,11 @@ import { bindTracking, pageView } from './analytics';
 import type { Hero3D } from './hero3d';
 import { runSplash } from './splash';
 import { initSmooth } from './smooth';
+import { bindPageLoader, hidePageLoader } from './pageLoader';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 ScrollTrigger.config({ ignoreMobileResize: true });
+bindPageLoader();
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let cleanups: (() => void)[] = [];
@@ -53,6 +55,8 @@ async function init() {
   const hero = await heroP;
   if (splashing) hero?.gather();
   cleanups.push(initMotion({ onHeroScroll: (p) => hero?.setScroll(p), skipHeroIntro: !!intro }));
+  ScrollTrigger.refresh();
+  hidePageLoader();
 }
 
 document.addEventListener('astro:page-load', () => { void init(); });

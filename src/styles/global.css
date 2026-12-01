@@ -856,3 +856,13 @@ img, svg { image-rendering: auto; }
   .case-media-cover { aspect-ratio: 4 / 5; }
   .case-media-reel { width: min(320px, 78vw); justify-self: center; height: auto !important; }
 }
+
+/* Page-change curtain (VSM logo) */
+#page-loader { position: fixed; inset: 0; z-index: 2147482000; display: grid; place-items: center; align-content: center; gap: 22px; background: #111110; opacity: 0; visibility: hidden; transition: opacity .22s ease, visibility 0s linear .22s; pointer-events: none; }
+#page-loader.on { opacity: 1; visibility: visible; transition: opacity .12s ease, visibility 0s; pointer-events: auto; }
+#page-loader img { width: 150px; height: auto; animation: loader-breathe 1.2s ease-in-out infinite; }
+#page-loader i { display: block; width: 120px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--lime), transparent); background-size: 200% 100%; animation: loader-bar 1s linear infinite; }
+@keyframes loader-breathe { 50% { transform: scale(1.04); opacity: .85; } }
+@keyframes loader-bar { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+html.is-navigating .reel-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { #page-loader img, #page-loader i { animation: none; } }
