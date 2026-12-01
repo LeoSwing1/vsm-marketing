@@ -11,6 +11,21 @@ export const lite = (): boolean => {
   return !!c?.saveData || /(^|-)2g|3g/.test(c?.effectiveType ?? '') || matchMedia('(prefers-reduced-motion: reduce)').matches;
 };
 
+/** Every reel on the site shows its cover/poster for this long (1 s) after it comes into view, then starts playing. */
+export const PREVIEW_MS = 1000;
+
+/** Play `video()` once `el` has been on screen for PREVIEW_MS; pause as soon as it leaves. Returns a cleanup. */
+export function playWhenSeen(el: Element, video: () => HTMLVideoElement | null | undefined): () => void {
+  let t = 0;
+  const io = new IntersectionObserver(([e]) => {
+    clearTimeout(t);
+    if (e.isIntersecting) t = window.setTimeout(() => { video()?.play().catch(() => {}); }, PREVIEW_MS);
+    else video()?.pause();
+  }, { threshold: 0.4 });
+  io.observe(el);
+  return () => { clearTimeout(t); io.disconnect(); };
+}
+
 export function initMedia(): void {
   const load = (el: HTMLElement) => {
     const src = el.dataset.src!, alt = el.dataset.alt ?? '';
@@ -24,10 +39,12 @@ export function initMedia(): void {
     const ok = () => el.classList.add('has-media');
     const fail = () => { node.remove(); el.classList.remove('has-media'); };
     if (node instanceof HTMLVideoElement) {
-      Object.assign(node, { muted: true, loop: true, playsInline: true, preload: 'none' });
+      Object.assign(node, { muted: true, loop: true, playsInline: true, preload: 'auto' });
+      node.setAttribute('muted', ''); node.setAttribute('playsinline', '');
       if (el.dataset.poster) node.poster = el.dataset.poster;
-      // plays only while on screen, so off-screen reels never use bandwidth or battery
-      new IntersectionObserver(([e]) => { if (e.isIntersecting) node.play().catch(() => {}); else node.pause(); }, { threshold: 0.4 }).observe(el);
+      node.addEventListener('playing', () => el.classList.add('is-playing'));
+      // poster for 1 s, then play; pauses whenever it is off screen, so hidden reels never use battery
+      playWhenSeen(el, () => node);
       node.setAttribute('aria-label', alt);
       node.addEventListener('loadeddata', ok, { once: true });
       node.addEventListener('error', fail, { once: true });
@@ -46,24 +63,12 @@ export function initMedia(): void {
     io.unobserve(e.target); load(e.target as HTMLElement);
   }), { rootMargin: '200px' });
   // gallery items stay hidden until their photo exists, so they can't be observed: load those directly
-  // data-play="view" (homepage reels): each reel starts when it is at least half on screen and pauses when it
-  // leaves. Downloads run one at a time, so the first reel starts fast and the rest follow without a bandwidth spike.
-  let chain: Promise<void> = Promise.resolve();
-  const queue = (el: HTMLElement) => {
-    chain = chain.then(() => new Promise<void>((done) => {
-      load(el);
-      const v = el.querySelector('video');
-      if (!v) return done();
-      const next = () => done();
-      v.addEventListener('canplaythrough', next, { once: true });
-      v.addEventListener('error', next, { once: true });
-      setTimeout(next, 4000); // never let one slow file block the others
-      v.preload = 'auto';
-    }));
-  };
+  // data-play="view" (homepage reel marquee): each reel loads as it approaches the screen (from either side, since
+  // the row drifts left), shows its poster for PREVIEW_MS once visible, then plays; it pauses again when it drifts off.
+  const queue = (el: HTMLElement) => load(el);
   const viewIo = new IntersectionObserver((entries) => entries.forEach((e) => {
     if (e.isIntersecting) { viewIo.unobserve(e.target); queue(e.target as HTMLElement); }
-  }), { threshold: 0.5 });
+  }), { rootMargin: '0px 200px 0px 200px', threshold: 0.01 });
   slots.filter((s) => s.dataset.play === 'view').forEach((s) => { if (!lite()) viewIo.observe(s); });
   slots.filter((s) => !s.dataset.play).forEach((s) => (s.classList.contains('gallery-item') ? load(s) : io.observe(s)));
 

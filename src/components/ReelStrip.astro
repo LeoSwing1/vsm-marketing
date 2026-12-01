@@ -1,21 +1,39 @@
 ---
-import { reels } from '../content/extra';
+import { reels, clientShots } from '../content/extra';
 import { getSite, media, hasMedia } from '../lib/content';
 const s = await getSite();
-const list = reels.filter((r) => hasMedia(r.file));
+const reelList = reels.filter((r) => hasMedia(r.file));
+const shots = clientShots.filter((x) => hasMedia(x.file));
+// interleave: reel, photo, photo, reel, photo, photo… then whatever is left
+type Item = { kind: 'reel' | 'photo'; file: string; client: string; href: string; tag: string };
+const list: Item[] = [];
+let ri = 0, pi = 0;
+while (ri < reelList.length || pi < shots.length) {
+  if (ri < reelList.length) list.push({ kind: 'reel', ...reelList[ri++] });
+  for (let k = 0; k < 2 && pi < shots.length; k++) list.push({ kind: 'photo', ...shots[pi++] });
+}
 ---
 {list.length > 0 && (
   <section class="reels dark section-pad" aria-labelledby="reels-h">
-    <div class="section-heading"><div><p class="eyebrow">Reels we made</p><h2 class="big-h split" id="reels-h">Shot, edited and posted<br><em>by our crew.</em></h2></div><a class="under-link" href={s.instagram} target="_blank" rel="noopener" data-track="instagram_reels">More on Instagram <i>↗</i></a></div>
-    <div class="reel-row" data-lenis-prevent-touch>
-      {list.map((r) => (
-        <a class="reel-card" href={r.href}>
-          <figure class="media" data-play="view" data-src={media(r.file)} data-poster={media(r.file.replace(/\.mp4$/, '.webp'))} data-alt={`${r.client} reel`}>
-            <img class="reel-poster" src={media(r.file.replace(/\.mp4$/, '.webp'))} alt="" loading="lazy" decoding="async" />
-          </figure>
-          <span class="reel-meta"><b>{r.client}</b><small>{r.tag}</small></span>
-        </a>
-      ))}
+    <div class="section-heading"><div><p class="eyebrow">Reels &amp; shoots we made</p><h2 class="big-h split" id="reels-h">Shot, edited and posted<br><em>by our crew.</em></h2></div><a class="under-link" href={s.instagram} target="_blank" rel="noopener" data-track="instagram_reels">More on Instagram <i>↗</i></a></div>
+    <div class="reel-marquee">
+      <div class="reel-track">
+        {[0, 1].map((copy) => list.map((r) => (
+          <a class="reel-card" href={r.href} aria-hidden={copy ? 'true' : undefined} tabindex={copy ? -1 : undefined}>
+            {r.kind === 'reel' ? (
+              <figure class="media" data-play="view" data-src={media(r.file)} data-poster={media(r.file.replace(/\.mp4$/, '.webp'))} data-alt={`${r.client} reel`}>
+                <img class="reel-poster" src={media(r.file.replace(/\.mp4$/, '.webp'))} alt="" loading="lazy" decoding="async" />
+                <span class="reel-badge" aria-hidden="true">Reel</span>
+              </figure>
+            ) : (
+              <figure class="shot">
+                <img class="reel-poster" src={media(r.file)} alt={copy ? '' : `${r.client}: ${r.tag}`} loading="lazy" decoding="async" />
+              </figure>
+            )}
+            <span class="reel-meta"><b>{r.client}</b><small>{r.tag}</small></span>
+          </a>
+        )))}
+      </div>
     </div>
   </section>
 )}

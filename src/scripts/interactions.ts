@@ -1,4 +1,4 @@
-import { lite } from './media';
+import { lite, playWhenSeen } from './media';
 import { gsap } from 'gsap';
 import { Flip } from 'gsap/Flip';
 gsap.registerPlugin(Flip);
@@ -10,27 +10,43 @@ const on = <K extends keyof HTMLElementEventMap>(el: EventTarget, ev: K | string
   el.addEventListener(ev, fn, opt); return () => el.removeEventListener(ev, fn, opt);
 };
 
-/** Custom cursor: dot that grows over links and becomes a labelled disc over [data-cursor]. Desktop only. */
+/**
+ * Custom cursor: dot that grows over links and becomes a labelled disc over [data-cursor]. Desktop only.
+ * Page navigations swap <body>, so the element is re-attached on every init; the native pointer is hidden only
+ * while the custom one is attached and on screen, and comes back over iframes (maps), form fields and outside the window.
+ */
 let cursorEl: HTMLDivElement | null = null;
 function cursor(): Off {
-  if (!fine() || reduce()) return () => {};
+  const root = document.documentElement;
+  if (!fine() || reduce()) { root.classList.remove('has-cursor'); return () => {}; }
   if (!cursorEl) {
     cursorEl = document.createElement('div'); cursorEl.className = 'cursor'; cursorEl.setAttribute('aria-hidden', 'true');
-    cursorEl.innerHTML = '<b></b>'; document.body.appendChild(cursorEl);
+    cursorEl.innerHTML = '<b></b>';
   }
-  document.documentElement.classList.add('has-cursor');
+  if (!cursorEl.isConnected) document.body.appendChild(cursorEl);
   const c = cursorEl, label = c.querySelector('b')!;
   const xTo = gsap.quickTo(c, 'x', { duration: 0.35, ease: 'power3' }), yTo = gsap.quickTo(c, 'y', { duration: 0.35, ease: 'power3' });
+  const show = (yes: boolean) => { c.classList.toggle('on', yes); root.classList.toggle('has-cursor', yes && c.isConnected); };
+  let first = true;
   const offs = [
-    on(window, 'pointermove', (e: PointerEvent) => { xTo(e.clientX); yTo(e.clientY); }),
+    on(window, 'pointermove', (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return show(false);
+      if (!c.isConnected) document.body.appendChild(c);
+      if (first) { gsap.set(c, { x: e.clientX, y: e.clientY }); first = false; }
+      xTo(e.clientX); yTo(e.clientY);
+      const t = e.target as HTMLElement;
+      show(!t.closest('input, textarea, select, iframe, [contenteditable]'));
+    }),
     on(document, 'pointerover', (e: PointerEvent) => {
       const t = e.target as HTMLElement;
       const v = t.closest<HTMLElement>('[data-cursor]');
       c.classList.toggle('view', !!v); label.textContent = v?.dataset.cursor ?? '';
-      c.classList.toggle('link', !v && !!t.closest('a,button,summary,label'));
+      c.classList.toggle('link', !v && !!t.closest('a,button,summary,label,[role="button"]'));
     }),
+    on(document.documentElement, 'pointerleave', () => show(false)),
+    on(window, 'blur', () => show(false)),
   ];
-  return () => offs.forEach((f) => f());
+  return () => { offs.forEach((f) => f()); show(false); };
 }
 
 /** Magnetic pull on buttons. */
@@ -47,7 +63,7 @@ function magnetic(): Off {
   return () => offs.forEach((f) => f());
 }
 
-/** Project art: 3D tilt, shape follows the cursor, hover plays the first reel if the file exists. */
+/** Project art: 3D tilt and cursor-following shape (desktop); the case reel plays on every device after a 1 s cover preview. */
 function projectArt(): Off {
   const offs: Off[] = [];
   document.querySelectorAll<HTMLElement>('[data-tilt]').forEach((art) => {
@@ -60,19 +76,21 @@ function projectArt(): Off {
     }
     const src = art.dataset.video;
     if (!src || lite()) return;
+    // Every device: the cover shows for 1 s once the card is on screen, then the reel fades in and plays.
     let v: HTMLVideoElement | null = null;
-    const play = () => {
-      if (!v) {
-        v = document.createElement('video');
-        Object.assign(v, { muted: true, loop: true, playsInline: true, preload: 'none', src });
-        v.addEventListener('loadeddata', () => art.classList.add('has-media'), { once: true });
-        v.addEventListener('error', () => { v?.remove(); v = null; art.dataset.video = ''; }, { once: true });
-        art.prepend(v);
-      }
-      v.play().catch(() => {});
+    const make = () => {
+      if (v) return;
+      v = document.createElement('video');
+      Object.assign(v, { muted: true, loop: true, playsInline: true, preload: 'auto', src });
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+      v.addEventListener('playing', () => art.classList.add('has-media'));
+      v.addEventListener('error', () => { v?.remove(); v = null; art.dataset.video = ''; }, { once: true });
+      art.prepend(v);
     };
-    const pause = () => { v?.pause(); };
-    if (fine()) offs.push(on(art.closest('a') ?? art, 'pointerenter', play), on(art.closest('a') ?? art, 'pointerleave', pause));
+    // start buffering a little before the card arrives, so it is ready when the 1 s preview ends
+    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); make(); } }, { rootMargin: '300px' });
+    near.observe(art);
+    offs.push(() => near.disconnect(), playWhenSeen(art, () => v));
   });
   return () => offs.forEach((f) => f());
 }

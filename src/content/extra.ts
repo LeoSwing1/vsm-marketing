@@ -65,6 +65,18 @@ export const gallery = [
   { file: 'office/noida-workspace.webp', alt: 'Workspace at the VSM Noida office' },
 ];
 
+/** Client photos shown between the reels in the homepage strip. */
+export const clientShots = [
+  { file: 'cases/kq-bridal-2.webp', client: 'KQ Salon', href: '/work/kq-salon-academy/', tag: 'Bridal shoot · Meerut' },
+  { file: 'cases/deesha-cover.webp', client: 'Deesha Couture', href: '/work/deesha-couture/', tag: 'Store shoot · Vaishali' },
+  { file: 'cases/quivira-cover.webp', client: 'Hotel Quivira', href: '/work/hotel-quivira/', tag: 'Property shoot · Meerut' },
+  { file: 'cases/kq-bridal-1.webp', client: 'KQ Salon', href: '/work/kq-salon-academy/', tag: 'Bridal makeup · Meerut' },
+  { file: 'cases/pushpdeep-cover.webp', client: 'Pushpdeep Collection', href: '/work/pushpdeep-collection/', tag: 'In-store shoot · Meerut' },
+  { file: 'cases/kq-bridal-3.webp', client: 'KQ Salon', href: '/work/kq-salon-academy/', tag: 'Bridal look · Meerut' },
+  { file: 'cases/kq-bridal-4.webp', client: 'KQ Salon', href: '/work/kq-salon-academy/', tag: 'Jewellery detail · Meerut' },
+  { file: 'office/bridal-jewellery-shoot.webp', client: 'KQ Salon', href: '/work/kq-salon-academy/', tag: 'Bridal jewellery · Meerut' },
+];
+
 /** Reels shown on the homepage. One short, compressed clip each (npm run media). */
 export const reels = [
   { file: 'deesha-reel.mp4', client: 'Deesha Couture', href: '/work/deesha-couture/', tag: 'Ladies ethnic wear · Ghaziabad' },
