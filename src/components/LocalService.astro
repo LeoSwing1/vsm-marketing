@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import SubHero from './SubHero.astro';
+import Faq from './Faq.astro';
+import ContactBand from './ContactBand.astro';
+import ProjectCard from './ProjectCard.astro';
+import { getSite } from '../lib/content';
+import { localServices } from '../content/localServices';
+import { topics } from '../content/topics';
+import { cities } from '../content/cities';
+
+interface Props { slug: string }
+const p = localServices.find((x) => x.slug === Astro.props.slug)!;
+const s = await getSite();
+const svc = s.services.find((x) => x.slug === p.service)!;
+const office = s.offices.find((o) => o.city === p.city)!;
+const list = topics[p.service] ?? [];
+const sub = p.topics.map((n) => list.find((t) => t.name === n)).filter((t): t is (typeof list)[number] => !!t);
+const local = s.cases.filter((c) => (p.city === 'Meerut' ? c.city === 'Meerut' : c.city !== 'Meerut'));
+const proof = (local.length ? local : s.cases).slice(0, 2);
+const siblings = localServices.filter((x) => x.slug !== p.slug && (x.city === p.city || x.service === p.service));
+const cityPage = cities.find((c) => c.city === p.city);
+const url = `https://vsmgrowth.com/${p.slug}/`;
+const schema = {
+  '@context': 'https://schema.org', '@graph': [
+    { '@type': 'Service', '@id': `${url}#service`, name: `${svc.name} in ${p.city}`, serviceType: svc.name, url, description: p.description,
+      provider: { '@id': `https://vsmgrowth.com/#${p.city.toLowerCase()}` }, areaServed: { '@type': 'City', name: p.city },
+      hasOfferCatalog: { '@type': 'OfferCatalog', name: svc.name, itemListElement: p.get.map(([n, d]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: n, description: d } })) } },
+    { '@type': 'FAQPage', mainEntity: p.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ],
+};
+---
+<Base title={p.title} description={p.description} schema={schema}>
+  <SubHero crumb={[{ label: 'Home', href: '/' }, { label: svc.name, href: `/services/${svc.slug}/` }, { label: p.city }]} lead={p.intro} cta={{ label: `Get a free ${svc.short} audit`, href: `/contact/?service=${encodeURIComponent(svc.name)}&industry=${p.city}` }}>{p.h1[0]}<br><em>{p.h1[1]}</em></SubHero>
+
+  <section class="section-pad">
+    <div class="section-heading"><div><p class="eyebrow">What you get</p><h2 class="big-h split">{svc.name} for<br><em>{p.city} businesses.</em></h2></div></div>
+    <div class="local-get">{p.get.map(([t, d]) => <article><h3>{t}</h3><p>{d}</p></article>)}</div>
+  </section>
+
+  <section class="dark section-pad">
+    <div class="intro-grid" style="margin-top:0">
+      <div><p class="eyebrow">Why VSM in {p.city}</p><ul class="ideal">{p.why.map((x) => <li>{x}</li>)}</ul></div>
+      <div><p class="eyebrow">Go deeper</p><ul class="local-links">{sub.map((t) => <li><a href={`/services/${p.service}/${t.slug}/`}>{t.name} <i>↗</i></a></li>)}<li><a href={`/services/${svc.slug}/`}>Everything in {svc.name} <i>↗</i></a></li></ul></div>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="section-heading"><div><p class="eyebrow">Proof</p><h2 class="big-h split">Work from<br><em>near {p.city}.</em></h2></div><a class="under-link" href="/work/">All work <i>↗</i></a></div>
+    <div class="project-grid">{proof.map((c) => <ProjectCard c={c} i={s.cases.indexOf(c)} />)}</div>
+  </section>
+
+  <section class="section-pad" style="padding-top:0">
+    <div class="intro-grid" style="margin-top:0">
+      <div><p class="eyebrow">Visit us</p><h2 class="big-h" style="margin-top:20px">{p.city} <em>office.</em></h2><p class="large-copy" style="margin-top:20px">{office.lines.join(', ')}</p><p class="muted">{s.hours} · <a href={`tel:${s.phone}`}>{s.phoneDisplay}</a></p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px"><a class="pill-button magnetic" href={s.gmb} target="_blank" rel="noopener" data-track="gmb_open">See us on Google <i>↗</i></a><a class="under-link" href={office.maps} target="_blank" rel="noopener" data-track="directions">Get directions <i>↗</i></a></div></div>
+      <div><p class="eyebrow">Related</p><ul class="local-links">{cityPage && <li><a href={`/${cityPage.slug}/`}>Digital marketing agency in {p.city} <i>↗</i></a></li>}{siblings.map((x) => <li><a href={`/${x.slug}/`}>{x.h1[0]} {x.h1[1].replace(/\.$/, '')} <i>↗</i></a></li>)}</ul></div>
+    </div>
+  </section>
+
+  <Faq items={p.faqs.map(([q, a]) => ({ q, a }))} title={`${svc.name} in ${p.city}: questions, answered.`} dark n="—" />
+  <ContactBand n="—" />
+</Base>

@@ -76,9 +76,15 @@ Create documents (Site settings, Case study, Client logo, Service, Pricing plan,
 Add a Sanity webhook to a Cloudflare Pages deploy hook so publishing in Sanity rebuilds the site.
 Anything missing in Sanity falls back to `src/content/site.ts`.
 
+## Media budget (keep the site fast)
+- One reel per case study (`<client>-reel.mp4`), 720p, first 12 s, no audio, bitrate-capped: ≤ ~2 MB each. Reels load only when scrolled to, play only while on screen, and are skipped entirely on data saver / slow 3G (the poster shows instead).
+- Photos as WebP, long edge 1600px: ~100–250 KB each. Logos ~10 KB.
+- Workflow: drop originals (any size) into `media-raw/` (sub-folders kept, e.g. `media-raw/logos/`), run `npm run media` (needs ffmpeg). Optimised files land in `public/media/`.
+- Rough worst case for a visitor who scrolls the whole homepage: ~1 MB of photos + the reel of any card they hover.
+
 ## Real media (without Sanity)
 Put files in `public/media/` with these names; missing files keep the designed poster.
-- Reels (9:16 MP4, under ~4 MB): `pushpdeep-1..3.mp4`, `quivira-1..3.mp4`, `kq-1..3.mp4`, `deesha-1..3.mp4` (the first of each also plays on card hover)
+- Reels (one per case, run through `npm run media`): `pushpdeep-reel.mp4`, `quivira-reel.mp4`, `kq-reel.mp4`, `deesha-reel.mp4` (also plays on card hover; poster `<name>.webp` is generated)
 - Team photo (4:5 JPG): `team.jpg`
 - Logos (SVG): `logos/dough-and-pan.svg`, `janta-timbers.svg`, `taruvan.svg`, `trackonn.svg`, `rkgit.svg`, `oram.svg`, `khanna-opticians.svg`, `sight-care.svg`, `millennium-kids.svg`, `vertex.svg`, `attraqtive.svg`, `script-aura.svg`
 - Social share image: `public/og-image.jpg` (1200×630)

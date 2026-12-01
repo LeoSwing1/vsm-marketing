@@ -1,3 +1,4 @@
+import { lite } from './media';
 import { gsap } from 'gsap';
 import { Flip } from 'gsap/Flip';
 gsap.registerPlugin(Flip);
@@ -58,7 +59,7 @@ function projectArt(): Off {
       }), on(art, 'pointerleave', () => { art.style.transform = ''; art.style.setProperty('--mx', '0px'); art.style.setProperty('--my', '0px'); }));
     }
     const src = art.dataset.video;
-    if (!src) return;
+    if (!src || lite()) return;
     let v: HTMLVideoElement | null = null;
     const play = () => {
       if (!v) {

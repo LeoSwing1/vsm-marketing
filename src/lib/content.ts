@@ -55,4 +55,7 @@ async function load(): Promise<Site> {
 }
 
 /** Media path helper: absolute URLs (Sanity CDN) pass through, file names map to /media/. */
+import { existsSync } from 'node:fs';
+/** True when a local media file exists in public/media at build time (remote URLs count as present). */
+export const hasMedia = (f?: string) => !!f && (/^https?:\/\//.test(f) || existsSync(`public/media/${f}`));
 export const media = (f?: string) => (!f ? '' : /^https?:\/\//.test(f) ? f : `/media/${f}`);

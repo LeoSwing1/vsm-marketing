@@ -36,7 +36,7 @@ export const badges = [
 
 export const team = [
   { initials: 'VM', name: 'Vishant Malik', role: 'Co-Founder & Lead Strategist', line: 'Built VSM from a laptop in Meerut to a full-service agency serving 50+ brands. Personally leads campaign strategy, client acquisition and business growth across every vertical.', founder: true },
-  { initials: 'SM', name: 'Sushant Malik', role: 'Co-Founder & Creative Director', line: 'Drives the creative engine, from content strategy and video production to ad creatives and brand identity. Makes sure every piece of content that leaves VSM meets the highest quality bar.', founder: true },
+  { initials: 'SM', photo: 'team/sushant-malik.webp', name: 'Sushant Malik', role: 'Co-Founder & Creative Director', line: 'Drives the creative engine, from content strategy and video production to ad creatives and brand identity. Makes sure every piece of content that leaves VSM meets the highest quality bar.', founder: true },
   { icon: 'palette', name: 'Design Team', role: 'Graphic & Motion Design', line: 'Custom creatives for every brand, with no templates and no shortcuts. Social media graphics, ad creatives, brand identities and motion content.' },
   { icon: 'clap', name: 'Production Crew', role: 'Video & Photography', line: 'In-house filming setup with professional lighting, audio and editing. Reels, ad films, product shoots and brand documentaries, all done internally.' },
   { icon: 'chart', name: 'Ads & SEO Unit', role: 'Performance Marketing', line: 'Google and Meta certified team managing ₹2Cr+ in ad spend. Data-driven decisions, A/B testing and constant optimisation for maximum ROAS.' },
@@ -55,10 +55,22 @@ export const testimonials = [
  * Add more by dropping a file there and listing it here; a missing file is simply skipped.
  */
 export const gallery = [
+  { file: 'office/noida-office-door.webp', alt: 'VSM Marketing, Noida office: H-207, Sector 63' },
+  { file: 'office/team-noida.webp', alt: 'The VSM team at the Noida office' },
   { file: 'office/production-floor.webp', alt: 'Production floor at the VSM Meerut office' },
+  { file: 'office/team-at-work.webp', alt: 'The team at work in Sector 63, Noida' },
   { file: 'office/bridal-jewellery-shoot.webp', alt: 'Bridal jewellery shoot for KQ Salon' },
   { file: 'office/client-consultation.webp', alt: 'Client consultation at VSM Marketing' },
   { file: 'office/employee-of-the-month.webp', alt: 'Employee of the Month award at VSM Scholars' },
+  { file: 'office/noida-workspace.webp', alt: 'Workspace at the VSM Noida office' },
+];
+
+/** Reels shown on the homepage. One short, compressed clip each (npm run media). */
+export const reels = [
+  { file: 'deesha-reel.mp4', client: 'Deesha Couture', href: '/work/deesha-couture/', tag: 'Ladies ethnic wear · Ghaziabad' },
+  { file: 'pushpdeep-reel.mp4', client: 'Pushpdeep Collection', href: '/work/pushpdeep-collection/', tag: 'Store walkthrough · Meerut' },
+  { file: 'kq-reel.mp4', client: 'KQ Salon', href: '/work/kq-salon-academy/', tag: 'Offer reel · Meerut' },
+  { file: 'deesha-reel-2.mp4', client: 'Deesha Couture', href: '/work/deesha-couture/', tag: 'Collection reel · Vaishali' },
 ];
 
 /** The VSM promise, shown one by one around a circle on the homepage. */

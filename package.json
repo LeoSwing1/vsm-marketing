@@ -8,7 +8,8 @@
     "check": "astro check",
     "build": "astro check && astro build",
     "preview": "wrangler pages dev ./dist",
-    "deploy": "astro build && wrangler pages deploy ./dist --project-name vsmgrowth"
+    "deploy": "astro build && wrangler pages deploy ./dist --project-name vsmgrowth",
+    "media": "node scripts/optimize-media.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",

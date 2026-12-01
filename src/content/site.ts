@@ -8,9 +8,12 @@ export interface CaseStudy {
   tone: 'peach' | 'blue' | 'pink' | 'lime'; result: string;
   stats: Stat[]; services: string[];
   challenge: string; approach: string[]; outcome: string;
+  /** One short reel per case keeps pages light (see README: media budget). */
   reels: string[];
   /** Optional cover photo (file in public/media/), shown behind the case art. */
   cover?: string;
+  /** Optional extra photos for the case page. */
+  photos?: string[];
 }
 export interface Service {
   id: string; slug: string; n: string; name: string; short: string; desc: string; line: string; tags: string[];
@@ -35,7 +38,7 @@ export const site: Site = {
   gstin: '09AAVFV8024A1ZW', reviewsUrl: 'https://share.google/tWNXKK3oV4GFiah31', gmb: 'https://share.google/tWNXKK3oV4GFiah31', rating: '4.9', reviewCount: '47',
   offices: [
     { city: 'Meerut', label: 'Headquarters', lines: ['Aakansha Tower, 3rd Floor', 'Mangal Pandey Nagar, Meerut 250001'], maps: 'https://www.google.com/maps/search/?api=1&query=VSM+Marketing+Aakansha+Tower+Meerut' },
-    { city: 'Noida', label: 'Branch', lines: ['H Block, Sector 63', 'Noida 201301'], maps: 'https://www.google.com/maps/search/?api=1&query=VSM+Marketing,+H+Block,+Sector+63,+Noida' },
+    { city: 'Noida', label: 'Branch', lines: ['Office No. 102, First Floor, H-207, Sector 63', 'Noida, Uttar Pradesh 201301'], maps: 'https://www.google.com/maps/search/?api=1&query=VSM+Marketing,+H-207,+Sector+63,+Noida' },
   ],
   stats: [
     { value: '50+', label: 'brands grown' },
@@ -52,7 +55,7 @@ export const site: Site = {
   ],
   cases: [
     {
-      slug: 'pushpdeep-collection', client: 'Pushpdeep Collection', sector: 'Home furnishing store', city: 'Meerut', category: 'Social media', tone: 'peach',
+      slug: 'pushpdeep-collection', cover: 'cases/pushpdeep-cover.webp', client: 'Pushpdeep Collection', sector: 'Home furnishing store', city: 'Meerut', category: 'Social media', tone: 'peach',
       result: '340% reach growth · 12× reel views',
       stats: [{ value: '340%', label: 'reach growth' }, { value: '12×', label: 'reel views' }, { value: '₹2.8L', label: 'monthly sales lift' }],
       services: ['Instagram reels', 'Meta Ads', 'Google Business Profile', 'Offline banners'],
@@ -63,10 +66,10 @@ export const site: Site = {
         'Ran location-targeted Meta Ads at households near the store and cleaned up the Google Business Profile for "near me" searches.',
       ],
       outcome: '8K followers and a 40% rise in walk-in customers within 90 days.',
-      reels: ['pushpdeep-1.mp4', 'pushpdeep-2.mp4', 'pushpdeep-3.mp4'],
+      reels: ['pushpdeep-reel.mp4'],
     },
     {
-      slug: 'hotel-quivira', client: 'Hotel Quivira', sector: 'Hotel and restaurant', city: 'Meerut', category: 'Hospitality', tone: 'blue',
+      slug: 'hotel-quivira', cover: 'cases/quivira-cover.webp', photos: ['cases/quivira-room-1.webp', 'cases/quivira-room-2.webp'], client: 'Hotel Quivira', sector: 'Hotel and restaurant', city: 'Meerut', category: 'Hospitality', tone: 'blue',
       result: '5.2× ROAS · 85% more table bookings',
       stats: [{ value: '5.2×', label: 'return on ad spend' }, { value: '1.8M', label: 'views in 60 days' }, { value: '85%', label: 'rise in bookings' }],
       services: ['Interview-style reels', 'Chef-led content', 'Instagram & Google Ads'],
@@ -77,10 +80,10 @@ export const site: Site = {
         'Hyper-local Instagram and Google Ads behind the reels that took off, aimed at diners within driving distance.',
       ],
       outcome: '1.8M views in 60 days and 85% more restaurant bookings.',
-      reels: ['quivira-1.mp4', 'quivira-2.mp4', 'quivira-3.mp4'],
+      reels: ['quivira-reel.mp4'],
     },
     {
-      slug: 'kq-salon-academy', cover: 'office/bridal-jewellery-shoot.webp', client: 'KQ Salon & Academy', sector: 'Bridal salon and beauty academy', city: 'Meerut', category: 'Lead generation', tone: 'pink',
+      slug: 'kq-salon-academy', cover: 'cases/kq-bridal-2.webp', photos: ['cases/kq-bridal-1.webp', 'cases/kq-bridal-3.webp', 'cases/kq-bridal-4.webp', 'office/bridal-jewellery-shoot.webp'], client: 'KQ Salon & Academy', sector: 'Bridal salon and beauty academy', city: 'Meerut', category: 'Lead generation', tone: 'pink',
       result: '200+ leads a month · ₹18 cost per lead',
       stats: [{ value: '200+', label: 'leads a month' }, { value: '₹18', label: 'cost per lead' }, { value: '3×', label: 'course enrolments' }],
       services: ['Lead generation', 'Meta Ads', 'Dual funnel'],
@@ -91,10 +94,10 @@ export const site: Site = {
         'Lead forms routed to WhatsApp so the team could reply while the enquiry was still warm.',
       ],
       outcome: '200+ enquiries a month at ₹18 each, and course enrolments up three times.',
-      reels: ['kq-1.mp4', 'kq-2.mp4', 'kq-3.mp4'],
+      reels: ['kq-reel.mp4'],
     },
     {
-      slug: 'deesha-couture', client: 'Deesha Couture', sector: 'Ladies ethnic wear', city: 'Ghaziabad', category: 'Social media', tone: 'lime',
+      slug: 'deesha-couture', cover: 'cases/deesha-cover.webp', client: 'Deesha Couture', sector: 'Ladies ethnic wear', city: 'Ghaziabad', category: 'Social media', tone: 'lime',
       result: '500K+ monthly reach · 4× DM enquiries',
       stats: [{ value: '500K+', label: 'monthly reach' }, { value: '22%', label: 'engagement (from 3%)' }, { value: '4×', label: 'DM enquiries' }],
       services: ['Content calendar', 'Instagram reels', 'Brand building'],
@@ -105,7 +108,7 @@ export const site: Site = {
         'Every reel ends with a reason to visit or DM, so engagement turns into enquiries.',
       ],
       outcome: 'Engagement from 3% to 22%, 500K+ monthly reach and four times the DM enquiries.',
-      reels: ['deesha-1.mp4', 'deesha-2.mp4', 'deesha-3.mp4'],
+      reels: ['deesha-reel.mp4'],
     },
   ],
   clients: [

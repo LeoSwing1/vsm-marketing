@@ -1,5 +1,7 @@
 ---
 import { getSite } from '../lib/content';
+import { localServices } from '../content/localServices';
+import { cities } from '../content/cities';
 interface Props { map?: boolean }
 const { map = false } = Astro.props;
 const s = await getSite();
@@ -22,6 +24,13 @@ const hq = s.offices[0];
       </div>
     </div>
   )}
+  <nav class="footer-searches" aria-label="Popular searches">
+    <p class="eyebrow">Popular searches</p>
+    <div>
+      {cities.map((c) => <a href={`/${c.slug}/`}>Digital marketing agency in {c.city}</a>)}
+      {localServices.map((x) => <a href={`/${x.slug}/`}>{x.h1[0]} {x.h1[1].replace(/\.$/, '')}</a>)}
+    </div>
+  </nav>
   <div class="footer-bottom">
     <a class="wordmark" href="/" aria-label="VSM Marketing, home"><img src="/vsm-logo.svg" alt="VSM Marketing" width="210" height="106" loading="lazy" /></a>
     <p>Digital marketing, creative and growth.<br>{s.offices.map((o) => `${o.city} ${o.label.toLowerCase()}`).join(' · ')}<br>Serving brands across India.</p>

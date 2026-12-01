@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ContactBand from '../../components/ContactBand.astro';
-import { getSite, media } from '../../lib/content';
+import { getSite, media, hasMedia } from '../../lib/content';
 import type { CaseStudy } from '../../content/site';
 export async function getStaticPaths() {
   const { cases } = await getSite();
@@ -9,6 +9,9 @@ export async function getStaticPaths() {
 }
 interface Props { c: CaseStudy; i: number; next: CaseStudy }
 const { c, i, next } = Astro.props;
+const s = await getSite();
+const reels = c.reels.filter(hasMedia);
+const photos = (c.photos ?? []).filter(hasMedia);
 const schema = { '@context': 'https://schema.org', '@type': 'Article', headline: `${c.client}: ${c.result}`, author: { '@id': 'https://vsmgrowth.com/#org' }, publisher: { '@id': 'https://vsmgrowth.com/#org' }, about: c.client };
 ---
 <Base title={`${c.client} Case Study | VSM Marketing`} description={`${c.client}, ${c.city}: ${c.result}. ${c.challenge.split('.')[0]}.`} schema={schema}>
@@ -19,16 +22,22 @@ const schema = { '@context': 'https://schema.org', '@type': 'Article', headline:
     <div class="tag-list">{c.services.map((x) => <span>{x}</span>)}</div>
   </section>
   <div class={`project-${c.tone}`} style="padding-top:5vw">
-    <div class="project-art case-art" data-tilt data-video={media(c.reels[0])}>
+    <div class="project-art case-art" data-tilt data-video={reels[0] ? media(reels[0]) : undefined}>
       {c.cover && <img class="case-cover" src={media(c.cover)} alt={`${c.client}: ${c.sector}`} loading="eager" decoding="async" />}
       <span class="project-index">Case study / 0{i + 1}</span>
       <div class={`art-shape shape-${c.tone}`} style="width:32%"></div>
       <span class="art-caption">VSM® / {c.category.toUpperCase()}</span>
     </div>
   </div>
-  <div class="case-reels">
-    {c.reels.map((r, k) => <figure class={`media project-${c.tone}`} data-src={media(r)} data-alt={`${c.client} reel ${k + 1}`}><div class={`art-shape shape-${c.tone}`}></div><figcaption>REEL 0{k + 1}</figcaption></figure>)}
-  </div>
+  {photos.length > 0 && (
+    <div class="case-photos" data-count={photos.length}>
+      {photos.map((ph, k) => <figure><img src={media(ph)} alt={`${c.client}: work photo ${k + 1}`} loading="lazy" decoding="async" /></figure>)}
+    </div>
+  )}
+  {reels.length > 0 && <div class="case-reels">
+    {reels.slice(0, 1).map((r) => <figure class={`media project-${c.tone}`} data-src={media(r)} data-poster={media(r.replace(/\.mp4$/, '.webp'))} data-alt={`${c.client} reel`}><div class={`art-shape shape-${c.tone}`}></div><figcaption>REEL</figcaption></figure>)}
+    <aside class="case-reel-note"><p class="eyebrow">From the feed</p><p class="large-copy">One of the reels we made for {c.client}. Scripted, shot and edited by our in-house crew.</p><a class="under-link" href={s.instagram} target="_blank" rel="noopener" data-track="instagram_case">More of our work on Instagram <i>↗</i></a></aside>
+  </div>}
   <section class="section-pad">
     <div class="case-stats">{c.stats.map((x) => <div><strong data-count>{x.value}</strong><span>{x.label}</span></div>)}</div>
     <div class="case-body" style="margin-top:80px"><p class="eyebrow">The problem</p><p class="big">{c.challenge}</p></div>

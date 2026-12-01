@@ -12,11 +12,11 @@ export const cities: City[] = [
   },
   {
     slug: 'digital-marketing-agency-noida', city: 'Noida', area: 'Noida & Greater Noida', office: 'Noida',
-    intro: 'Our Noida branch in H Block, Sector 63 works with retail brands, clinics, startups and B2B companies across Noida and Greater Noida, with the same in-house crew and the same flat, transparent pricing.',
+    intro: 'Our Noida branch at H-207, Sector 63 works with retail brands, clinics, startups and B2B companies across Noida and Greater Noida, with the same in-house crew and the same flat, transparent pricing.',
     why: ['Branch office in Sector 63, Noida', 'Shoots across Noida sectors, Greater Noida and Noida Extension', 'B2B, IT and manufacturing experience alongside retail', 'Ads targeted by sector and pin code'],
     industries: ['Startups & IT services', 'Manufacturing & B2B', 'Real estate & builders', 'Clinics & diagnostics', 'Restaurants & cafes', 'Coaching institutes'],
     nearby: ['Greater Noida', 'Noida Extension', 'Ghaziabad', 'Indirapuram', 'East Delhi'],
-    faqs: [['Where is your Noida office?', 'H Block, Sector 63, Noida 201301.'], ['Do you work with B2B companies in Noida?', 'Yes. We run LinkedIn, Google Ads, SEO and websites for manufacturers and service companies, alongside social for retail brands.'], ['Can we meet before signing?', 'Yes. Book a free audit call and we can meet at our Noida office or yours.']],
+    faqs: [['Where is your Noida office?', 'Office No. 102, First Floor, H-207, Sector 63, Noida, Uttar Pradesh 201301.'], ['Do you work with B2B companies in Noida?', 'Yes. We run LinkedIn, Google Ads, SEO and websites for manufacturers and service companies, alongside social for retail brands.'], ['Can we meet before signing?', 'Yes. Book a free audit call and we can meet at our Noida office or yours.']],
   },
   {
     slug: 'digital-marketing-agency-ghaziabad', city: 'Ghaziabad', area: 'Ghaziabad, Indirapuram & Raj Nagar',
