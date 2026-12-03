@@ -9,9 +9,12 @@ type Item = { kind: 'reel' | 'photo'; file: string; client: string; href: string
 const list: Item[] = [];
 let ri = 0, pi = 0;
 while (ri < reelList.length || pi < shots.length) {
-  if (ri < reelList.length) list.push({ kind: 'reel', ...reelList[ri++] });
+  if (ri < reelList.length) { const r = reelList[ri++]; list.push({ kind: 'reel', ...r, href: r.href ?? s.instagram }); }
   for (let k = 0; k < 2 && pi < shots.length; k++) list.push({ kind: 'photo', ...shots[pi++] });
 }
+// keep the marquee loop wide enough to fill big screens until more client reels are added
+const base = [...list];
+while (base.length && list.length < 8) list.push(...base.slice(0, 8 - list.length));
 ---
 {list.length > 0 && (
   <section class="reels dark section-pad" aria-labelledby="reels-h">
@@ -19,7 +22,7 @@ while (ri < reelList.length || pi < shots.length) {
     <div class="reel-marquee">
       <div class="reel-track">
         {[0, 1].map((copy) => list.map((r) => (
-          <a class="reel-card" href={r.href} aria-hidden={copy ? 'true' : undefined} tabindex={copy ? -1 : undefined}>
+          <a class="reel-card" href={r.href} target={r.href.startsWith('http') ? '_blank' : undefined} rel={r.href.startsWith('http') ? 'noopener' : undefined} aria-hidden={copy ? 'true' : undefined} tabindex={copy ? -1 : undefined}>
             {r.kind === 'reel' ? (
               <figure class="media" data-play="view" data-src={media(r.file)} data-poster={media(r.file.replace(/\.mp4$/, '.webp'))} data-alt={`${r.client} reel`}>
                 <img class="reel-poster" src={media(r.file.replace(/\.mp4$/, '.webp'))} alt="" loading="lazy" decoding="async" />

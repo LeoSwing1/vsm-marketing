@@ -13,6 +13,14 @@ import { execFileSync } from 'node:child_process';
 import { readdirSync, statSync, mkdirSync, copyFileSync, existsSync } from 'node:fs';
 import { join, extname, basename, relative, dirname } from 'node:path';
 
+/** Reels whose opening is black or blurry: where the 15 s clip starts and which second becomes the poster. */
+const CUTS = {
+  'chicago-pizza-reel': { start: 10, poster: 3 },
+  'chicago-pizza-reel-2': { start: 0, poster: 0.5 },
+  'detailing-mafia-reel-2': { start: 0, poster: 3 },
+  'rkgit-reel': { start: 1, poster: 2 },
+  'rkgit-reel-2': { start: 1, poster: 3 },
+};
 const SRC = 'media-raw', OUT = 'public/media';
 if (!existsSync(SRC)) { console.log(`Put originals in ./${SRC}/ first.`); process.exit(0); }
 try { execFileSync('ffmpeg', ['-version'], { stdio: 'ignore' }); } catch { console.error('ffmpeg not found. Install it, then run again.'); process.exit(1); }
@@ -36,13 +44,14 @@ for (const file of walk(SRC)) {
   }
   if (['.mp4', '.mov', '.m4v', '.webm'].includes(ext)) {
     const o = join(dir, `${name}.mp4`), poster = join(dir, `${name}.webp`);
-    ff(['-i', file, '-t', '15', '-an', '-vf', "scale='min(720,iw)':-2:flags=lanczos,fps=30", '-c:v', 'libx264', '-preset', 'slow', '-crf', '21', '-maxrate', '2500k', '-bufsize', '5000k', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', o]);
+    const cut = CUTS[name] ?? { start: 0, poster: 1 };
+    ff(['-ss', String(cut.start), '-i', file, '-t', '15', '-an', '-vf', "scale='min(720,iw)':-2:flags=lanczos,fps=30", '-c:v', 'libx264', '-preset', 'slow', '-crf', '21', '-maxrate', '2500k', '-bufsize', '5000k', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', o]);
     // if the source was already smaller (a light 720p H.264), keep its pixels untouched: just drop audio + fast-start
     if (statSync(o).size > statSync(file).size) {
       const codec = execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=codec_name', '-of', 'csv=p=0', file]).toString().trim();
-      if (codec === 'h264') ff(['-i', file, '-t', '15', '-an', '-c:v', 'copy', '-movflags', '+faststart', o]);
+      if (codec === 'h264') ff(['-ss', String(cut.start), '-i', file, '-t', '15', '-an', '-c:v', 'copy', '-movflags', '+faststart', o]);
     }
-    ff(['-ss', '1', '-i', o, '-frames:v', '1', '-vf', "scale='min(720,iw)':-2", '-c:v', 'libwebp', '-quality', '82', poster]);
+    ff(['-ss', String(cut.poster), '-i', o, '-frames:v', '1', '-vf', "scale='min(720,iw)':-2", '-c:v', 'libwebp', '-quality', '82', poster]);
     console.log(`video ${o}  ${kb(file)} → ${kb(o)} (+ poster ${kb(poster)})`); continue;
   }
   console.log(`skip  ${file}`);

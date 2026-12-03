@@ -8,8 +8,18 @@ import WhatsAppFab from '../components/WhatsAppFab.astro';
 import CompetitorBot from '../components/CompetitorBot.astro';
 import { getSite } from '../lib/content';
 
-interface Props { title: string; description: string; image?: string; schema?: object; home?: boolean }
-const { title, description, image = '/og-image.jpg', schema, home = false } = Astro.props;
+interface Props { title: string; description: string; image?: string; schema?: object | object[]; home?: boolean }
+const { title: rawTitle, description: rawDescription, image = '/og-image.jpg', schema, home = false } = Astro.props;
+/** Google shows ~60 characters of a title: drop the brand suffix when the title would be cut. */
+const title = rawTitle.length > 62 ? rawTitle.replace(/\s+\|\s+VSM (Marketing|Journal)$/, '') : rawTitle;
+/** Google shows ~155 characters of a description: end at a sentence (or word) inside that. */
+const clip = (t: string, max = 158) => {
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max);
+  const dot = cut.lastIndexOf('. ');
+  return dot > 90 ? cut.slice(0, dot + 1) : cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:–—-]$/, '') + '…';
+};
+const description = clip(rawDescription);
 const site = await getSite();
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
@@ -53,7 +63,7 @@ const noindex = Astro.url.pathname.startsWith('/404');
   <title>{title}</title>
   <meta name="description" content={description}>
   <link rel="canonical" href={canonical}>
-  <link rel="sitemap" href="/sitemap-index.xml">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
   <meta name="theme-color" content="#111110">
   <meta name="robots" content={noindex ? 'noindex' : 'index, follow, max-image-preview:large, max-snippet:-1'}>
   <link rel="alternate" hreflang="en-IN" href={canonical}><link rel="alternate" hreflang="x-default" href={canonical}>

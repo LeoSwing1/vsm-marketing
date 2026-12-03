@@ -3,7 +3,9 @@ import Base from '../layouts/Base.astro';
 import SubHero from '../components/SubHero.astro';
 import Faq from '../components/Faq.astro';
 import ContactBand from '../components/ContactBand.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import ClientCard from '../components/ClientCard.astro';
+import { showcase } from '../content/extra';
+import { hasMedia } from '../lib/content';
 import Pricing from '../components/Pricing.astro';
 import { getSite } from '../lib/content';
 import { cities, type City } from '../content/cities';
@@ -13,8 +15,9 @@ interface Props { c: City }
 const { c } = Astro.props;
 const s = await getSite();
 const office = s.offices.find((o) => o.city === c.office) ?? s.offices.find((o) => o.city === 'Noida')!;
-const local = s.cases.filter((x) => x.city === c.city);
-const proof = (local.length ? local : s.cases).slice(0, 2);
+const withReel = showcase.filter((x) => hasMedia(x.reel));
+const local = withReel.filter((x) => x.city === c.city);
+const proof = (local.length ? local : withReel).slice(0, 2);
 const schema = {
   '@context': 'https://schema.org', '@graph': [
     { '@type': 'ProfessionalService', '@id': `https://vsmgrowth.com/${c.slug}/#business`, name: `VSM Marketing — Digital Marketing Agency in ${c.city}`, url: `https://vsmgrowth.com/${c.slug}/`,
@@ -40,8 +43,8 @@ const schema = {
     <div class="service-list">{s.services.map((x) => <a class="service-row" href={`/services/${x.slug}/`}><span class="service-number">{x.n}</span><div><h3>{x.name}</h3><p>{x.desc}</p></div><span class="service-arrow" aria-hidden="true">↗</span></a>)}</div>
   </section>
   <section class="section-pad">
-    <div class="section-heading"><div><p class="eyebrow">Proof</p><h2 class="big-h split">Results we've <em>delivered.</em></h2></div><a class="under-link" href="/work/">All work <i>↗</i></a></div>
-    <div class="project-grid">{proof.map((p) => <ProjectCard c={p} i={s.cases.indexOf(p)} />)}</div>
+    <div class="section-heading"><div><p class="eyebrow">Proof</p><h2 class="big-h split">Brands we <em>work with.</em></h2></div><a class="under-link" href="/work/">All work <i>↗</i></a></div>
+    <div class="project-grid">{proof.map((p) => <ClientCard c={p} />)}</div>
   </section>
   <section class="section-pad" style="padding-top:0">
     <div class="intro-grid" style="margin-top:0">

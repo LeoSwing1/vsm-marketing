@@ -9,10 +9,10 @@
     "build": "astro check && astro build",
     "preview": "wrangler pages dev ./dist",
     "deploy": "astro build && wrangler pages deploy ./dist --project-name vsmgrowth",
-    "media": "node scripts/optimize-media.mjs"
+    "media": "node scripts/optimize-media.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.6",
     "@astrojs/vercel": "^11.0.22",
     "@sanity/client": "^8.17.0",
     "astro": "^7.4.13",

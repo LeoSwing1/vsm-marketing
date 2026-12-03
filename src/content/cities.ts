@@ -5,7 +5,7 @@ export const cities: City[] = [
   {
     slug: 'digital-marketing-agency-meerut', city: 'Meerut', area: 'Meerut, Uttar Pradesh', office: 'Meerut',
     intro: 'VSM started in Meerut in 2021 and our headquarters is still here, at Aakansha Tower in Mangal Pandey Nagar. We know which bazaars, colleges and neighbourhoods your customers come from, and we shoot in your shop, not a stock studio.',
-    why: ['Head office in Meerut: meet us in person any working day', 'Shoots across Meerut city, Cantt, Modipuram and Partapur', 'Local case studies: Pushpdeep Collection, Hotel Quivira, KQ Salon', 'Hinglish content that sounds like your customers'],
+    why: ['Head office in Meerut: meet us in person any working day', 'Shoots across Meerut city, Cantt, Modipuram and Partapur', 'Meerut clients: Domin8 Gym, Detailing Mafia, Millennium Kids School, Chicago Pizza', 'Hinglish content that sounds like your customers'],
     industries: ['Textiles & home furnishing', 'Jewellers & sarrafa', 'Hotels, restaurants & banquets', 'Schools, coaching & colleges', 'Sports goods', 'Clinics & salons'],
     nearby: ['Modinagar', 'Muzaffarnagar', 'Hapur', 'Baghpat', 'Sardhana'],
     faqs: [['Do you have an office in Meerut?', 'Yes. Our headquarters is at Aakansha Tower, 3rd Floor, Mangal Pandey Nagar, Meerut 250001. Monday to Saturday, 10am–7pm.'], ['Can you shoot at our shop in Meerut?', 'Yes. Our crew shoots at your location anywhere in and around Meerut, usually within the same week.'], ['How much does digital marketing cost in Meerut?', 'Our monthly plans start at ₹12,000 + GST. Ad budget is separate and paid directly to Meta or Google.']],
@@ -20,11 +20,11 @@ export const cities: City[] = [
   },
   {
     slug: 'digital-marketing-agency-ghaziabad', city: 'Ghaziabad', area: 'Ghaziabad, Indirapuram & Raj Nagar',
-    intro: 'Ghaziabad brands like Deesha Couture and RKGIT work with VSM from our Noida branch, a short drive away. We cover Raj Nagar, Indirapuram, Vaishali, Crossings Republik and Raj Nagar Extension for shoots and meetings.',
-    why: ['15–30 minutes from our Noida branch', 'Ghaziabad case study: Deesha Couture (3% → 22% engagement)', 'Education and fashion experience in the city', 'Local SEO for Ghaziabad "near me" searches'],
+    intro: 'Ghaziabad brands like RKGIT work with VSM from our Noida branch, a short drive away. We cover Raj Nagar, Indirapuram, Vaishali, Crossings Republik and Raj Nagar Extension for shoots and meetings.',
+    why: ['15–30 minutes from our Noida branch', 'Ghaziabad client: RKGIT (event films and campus reels)', 'Education and fashion experience in the city', 'Local SEO for Ghaziabad "near me" searches'],
     industries: ['Fashion & boutiques', 'Colleges & institutes', 'Real estate', 'Restaurants', 'Clinics & hospitals', 'Retail showrooms'],
     nearby: ['Indirapuram', 'Vaishali', 'Raj Nagar Extension', 'Crossings Republik', 'Modinagar'],
-    faqs: [['Do you have clients in Ghaziabad?', 'Yes, including Deesha Couture and RKGIT.'], ['Will you come to Ghaziabad for shoots?', 'Yes, our crew shoots across Ghaziabad from the Noida branch.'], ['Do you do local SEO for Ghaziabad?', 'Yes. Google Business Profile, local keywords and reviews for Ghaziabad searches.']],
+    faqs: [['Do you have clients in Ghaziabad?', 'Yes, including RKGIT.'], ['Will you come to Ghaziabad for shoots?', 'Yes, our crew shoots across Ghaziabad from the Noida branch.'], ['Do you do local SEO for Ghaziabad?', 'Yes. Google Business Profile, local keywords and reviews for Ghaziabad searches.']],
   },
   {
     slug: 'digital-marketing-agency-delhi', city: 'Delhi', area: 'Delhi NCR',

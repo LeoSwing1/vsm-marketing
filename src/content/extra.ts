@@ -35,7 +35,7 @@ export const badges = [
 ];
 
 export const team = [
-  { initials: 'VM', name: 'Vishant Malik', role: 'Co-Founder & Lead Strategist', line: 'Built VSM from a laptop in Meerut to a full-service agency serving 50+ brands. Personally leads campaign strategy, client acquisition and business growth across every vertical.', founder: true },
+  { initials: 'VM', photo: 'team/vishant-malik.webp', name: 'Vishant Malik', role: 'Co-Founder & Lead Strategist', line: 'Built VSM from a laptop in Meerut to a full-service agency serving 50+ brands. Personally leads campaign strategy, client acquisition and business growth across every vertical.', founder: true },
   { initials: 'SM', photo: 'team/sushant-malik.webp', name: 'Sushant Malik', role: 'Co-Founder & Creative Director', line: 'Drives the creative engine, from content strategy and video production to ad creatives and brand identity. Makes sure every piece of content that leaves VSM meets the highest quality bar.', founder: true },
   { icon: 'palette', name: 'Design Team', role: 'Graphic & Motion Design', line: 'Custom creatives for every brand, with no templates and no shortcuts. Social media graphics, ad creatives, brand identities and motion content.' },
   { icon: 'clap', name: 'Production Crew', role: 'Video & Photography', line: 'In-house filming setup with professional lighting, audio and editing. Reels, ad films, product shoots and brand documentaries, all done internally.' },
@@ -44,7 +44,6 @@ export const team = [
 
 export const testimonials = [
   { quote: 'VSM Marketing ne mere business ko completely transform kar diya. Pehle monthly sales ₹2–3 lakh thi, ab ₹8–10 lakh tak aa gayi.', name: 'Rohit Sharma', role: 'Owner — Sharma Electronics, Delhi', initials: 'RS' },
-  { quote: 'VSM turned our Instagram into a booking machine. Brides now find us online and book our bridal packages months in advance.', name: 'KQ Salon Team', role: 'Bridal & Beauty — Meerut', initials: 'KQ', href: '/work/kq-salon-academy/' },
   { quote: 'VSM ne gym membership 3× increase kar di sirf 90 dinon mein. Proper funnel aur local targeting se genuine members aaye.', name: 'Sandeep Chauhan', role: 'Owner — Fitness Hub Gym, Delhi NCR', initials: 'SC' },
   { quote: 'Boutique pehle sirf offline tha, VSM ne online orders start karwa diye. Ab all-India orders aa rahe hain.', name: 'Neha Kapoor', role: 'Owner — NK Boutique, Meerut', initials: 'NK' },
 ];
@@ -59,30 +58,45 @@ export const gallery = [
   { file: 'office/team-noida.webp', alt: 'The VSM team at the Noida office' },
   { file: 'office/production-floor.webp', alt: 'Production floor at the VSM Meerut office' },
   { file: 'office/team-at-work.webp', alt: 'The team at work in Sector 63, Noida' },
-  { file: 'office/bridal-jewellery-shoot.webp', alt: 'Bridal jewellery shoot for KQ Salon' },
   { file: 'office/client-consultation.webp', alt: 'Client consultation at VSM Marketing' },
   { file: 'office/employee-of-the-month.webp', alt: 'Employee of the Month award at VSM Scholars' },
   { file: 'office/noida-workspace.webp', alt: 'Workspace at the VSM Noida office' },
 ];
 
 /** Client photos shown between the reels in the homepage strip. */
-export const clientShots = [
-  { file: 'cases/kq-bridal-2.webp', client: 'KQ Salon', href: '/work/kq-salon-academy/', tag: 'Bridal shoot · Meerut' },
-  { file: 'cases/deesha-cover.webp', client: 'Deesha Couture', href: '/work/deesha-couture/', tag: 'Store shoot · Vaishali' },
-  { file: 'cases/quivira-cover.webp', client: 'Hotel Quivira', href: '/work/hotel-quivira/', tag: 'Property shoot · Meerut' },
-  { file: 'cases/kq-bridal-1.webp', client: 'KQ Salon', href: '/work/kq-salon-academy/', tag: 'Bridal makeup · Meerut' },
-  { file: 'cases/pushpdeep-cover.webp', client: 'Pushpdeep Collection', href: '/work/pushpdeep-collection/', tag: 'In-store shoot · Meerut' },
-  { file: 'cases/kq-bridal-3.webp', client: 'KQ Salon', href: '/work/kq-salon-academy/', tag: 'Bridal look · Meerut' },
-  { file: 'cases/kq-bridal-4.webp', client: 'KQ Salon', href: '/work/kq-salon-academy/', tag: 'Jewellery detail · Meerut' },
-  { file: 'office/bridal-jewellery-shoot.webp', client: 'KQ Salon', href: '/work/kq-salon-academy/', tag: 'Bridal jewellery · Meerut' },
+export const clientShots: { file: string; client: string; href: string; tag: string }[] = [
+];
+
+/**
+ * "Work that moves the needle": clients we run reels and social for, each with one of our reels.
+ * Links go to the client's own Instagram, so visitors can see the work live.
+ */
+export interface Showcase { client: string; sector: string; city: string; category: string; reel: string; instagram: string; did: string[]; tone: string }
+export const showcase: Showcase[] = [
+  { client: 'Domin8 Gym', sector: 'Lifestyle fitness club', city: 'Meerut', category: 'Fitness', reel: 'domin8-reel.mp4', instagram: 'https://www.instagram.com/domin8_lifestylefitness/', did: ['Launch reels', 'Social media'], tone: 'lime' },
+  { client: 'Detailing Mafia', sector: 'Premium car detailing', city: 'Meerut', category: 'Automotive', reel: 'detailing-mafia-reel.mp4', instagram: 'https://www.instagram.com/thedetailingmafia_meerut/', did: ['Before / after reels', 'Customer reviews'], tone: 'peach' },
+  { client: 'Millennium Kids School', sector: 'Pre-school & school', city: 'Meerut', category: 'Education', reel: 'millennium-reel.mp4', instagram: 'https://www.instagram.com/millennium_kids_school/', did: ['School tour reels', 'Event coverage'], tone: 'pink' },
+  { client: 'RKGIT Ghaziabad', sector: 'Engineering & management institute', city: 'Ghaziabad', category: 'Education', reel: 'rkgit-reel.mp4', instagram: 'https://www.instagram.com/rkgit_/', did: ['Event films', 'Campus reels'], tone: 'lime' },
+  { client: 'Chicago Pizza', sector: 'Pizza outlet', city: 'Meerut', category: 'Food', reel: 'chicago-pizza-reel.mp4', instagram: 'https://www.instagram.com/chicagopizzaganganagar/', did: ['Food reels', 'Outlet launch'], tone: 'peach' },
 ];
 
 /** Reels shown on the homepage. One short, compressed clip each (npm run media). */
 export const reels = [
-  { file: 'deesha-reel.mp4', client: 'Deesha Couture', href: '/work/deesha-couture/', tag: 'Ladies ethnic wear · Ghaziabad' },
-  { file: 'pushpdeep-reel.mp4', client: 'Pushpdeep Collection', href: '/work/pushpdeep-collection/', tag: 'Store walkthrough · Meerut' },
-  { file: 'kq-reel.mp4', client: 'KQ Salon', href: '/work/kq-salon-academy/', tag: 'Offer reel · Meerut' },
-  { file: 'deesha-reel-2.mp4', client: 'Deesha Couture', href: '/work/deesha-couture/', tag: 'Collection reel · Vaishali' },
+  // Client page reels: drop the mp4 in media-raw/ with this exact name and run `npm run media`.
+  // A reel whose file is missing is simply skipped, so these appear automatically once added.
+  { file: 'domin8-reel.mp4', client: 'Domin8 Gym', tag: 'Gym launch reel · Meerut' },
+  { file: 'detailing-mafia-reel.mp4', client: 'Detailing Mafia', tag: 'Car detailing · Meerut' },
+  { file: 'detailing-mafia-reel-2.mp4', client: 'Detailing Mafia', tag: 'Customer review · Meerut' },
+  { file: 'asr-super-reel.mp4', client: 'ASR Super Franchise', tag: 'Franchise reel' },
+  { file: 'millennium-reel.mp4', client: 'Millennium Kids School', tag: 'School tour reel' },
+  { file: 'millennium-reel-2.mp4', client: 'Millennium Kids School', tag: 'Dussehra celebration' },
+  { file: 'crystal-group-reel.mp4', client: 'Crystal Group', tag: 'Brand reel' },
+  { file: 'rkgit-reel.mp4', client: 'RKGIT Ghaziabad', tag: 'AECE 2026 conference' },
+  { file: 'rkgit-reel-2.mp4', client: 'RKGIT Ghaziabad', tag: 'GESET 2026 event' },
+  { file: 'chicago-pizza-reel.mp4', client: 'Chicago Pizza', tag: 'Food reel · Meerut' },
+  { file: 'chicago-pizza-reel-2.mp4', client: 'Chicago Pizza', tag: 'Outlet launch · Meerut' },
+  { file: 'vsm-celebration-reel.mp4', client: 'VSM Marketing', href: '/studio/', tag: 'Team celebration at our office' },
+
 ];
 
 /** The VSM promise, shown one by one around a circle on the homepage. */
@@ -100,10 +114,11 @@ export const promise = [
 ];
 
 export const brands = [
-  'KQ Salon', 'Sharma Electronics', 'Fitness Hub Gym', 'NK Boutique', 'Millennium Kids School', 'AV Builders',
-  'Hotel Quivira', 'Pushpdeep Collection', 'Deesha Couture', 'Trackonn India', 'Janta Timbers', 'Dough & Pan',
-  'Taruvan', 'RKGIT', 'ORAM Jewellers', 'Khanna Opticians', 'Sight Care Centre', 'Vertex Polymers', 'Attraqtive', 'Script Aura',
-];
+  'Domin8 Gym', 'Detailing Mafia', 'ASR Super Franchise', 'Millennium Kids School', 'Crystal Group', 'RKGIT Ghaziabad',
+  'Chicago Pizza', 'IIDE', 'Hotel Quivira', 'Pushpdeep Collection', 'Deesha Couture', 'Trackonn India',
+  'ORAM Jewellers', 'Gulshan Jewellers', 'GR Group', 'Revolt Lithium', 'Khanna Opticians', 'Sight Care Centre',
+  'Vertex Polymers', 'Janta Timbers', 'Taruvan',
+]
 
 export interface Step { title: string; when: string; detail: string }
 export interface Deep { intro: string; idealFor: string[]; steps: Step[]; monthly: string[]; kpis: string[]; tools: string[] }

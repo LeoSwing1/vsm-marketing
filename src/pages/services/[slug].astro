@@ -3,7 +3,9 @@ import Base from '../../layouts/Base.astro';
 import SubHero from '../../components/SubHero.astro';
 import Faq from '../../components/Faq.astro';
 import ContactBand from '../../components/ContactBand.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
+import ClientCard from '../../components/ClientCard.astro';
+import { showcase } from '../../content/extra';
+import { hasMedia } from '../../lib/content';
 import { getSite } from '../../lib/content';
 import type { Service } from '../../content/site';
 import { deep } from '../../content/extra';
@@ -17,7 +19,7 @@ interface Props { s: Service }
 const { s } = Astro.props;
 const site = await getSite();
 const related = site.services.filter((x) => x.slug !== s.slug).slice(0, 3);
-const proof = site.cases.filter((c) => c.services.some((x) => s.tags.concat(s.short, s.name).some((t) => x.toLowerCase().includes(t.toLowerCase().split(' ')[0])))).slice(0, 2);
+const proof = showcase.filter((c) => hasMedia(c.reel)).slice(0, 2);
 const schema = {
   '@context': 'https://schema.org', '@graph': [
     { '@type': 'Service', name: s.name, description: s.desc, provider: { '@id': 'https://vsmgrowth.com/#org' }, areaServed: ['Meerut', 'Noida', 'Ghaziabad', 'Delhi NCR', 'India'], serviceType: s.name },
@@ -64,8 +66,8 @@ const d = deep[s.slug];
   )}
   {proof.length > 0 && s.id !== 'dev' && (
     <section class="section-pad" style="padding-top:0">
-      <div class="section-heading"><div><p class="eyebrow">Proof</p><h2 class="big-h split">Where it <em>worked.</em></h2></div><a class="under-link" href="/work/">All work <i>↗</i></a></div>
-      <div class="project-grid">{proof.map((c) => <ProjectCard c={c} i={site.cases.indexOf(c)} />)}</div>
+      <div class="section-heading"><div><p class="eyebrow">Proof</p><h2 class="big-h split">Reels we <em>made.</em></h2></div><a class="under-link" href="/work/">All work <i>↗</i></a></div>
+      <div class="project-grid">{proof.map((c) => <ClientCard c={c} />)}</div>
     </section>
   )}
   <Faq items={s.faqs.map(([q, a]) => ({ q, a }))} title="Common questions, answered." dark n={s.n} />

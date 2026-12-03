@@ -13,7 +13,13 @@
   },
   "redirects": [
     { "source": "/services/video-production/", "destination": "/services/social-media/", "permanent": true },
-    { "source": "/admin", "destination": "/admin/", "permanent": false }
+    { "source": "/admin", "destination": "/admin/", "permanent": false },
+    { "source": "/sitemap-index.xml", "destination": "/sitemap.xml", "permanent": true },
+    { "source": "/sitemap-0.xml", "destination": "/sitemap.xml", "permanent": true },
+    { "source": "/work/kq-salon-academy/", "destination": "/work/", "permanent": true },
+    { "source": "/work/pushpdeep-collection/", "destination": "/work/", "permanent": true },
+    { "source": "/work/hotel-quivira/", "destination": "/work/", "permanent": true },
+    { "source": "/work/deesha-couture/", "destination": "/work/", "permanent": true }
   ],
   "headers": [
     {

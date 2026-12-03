@@ -1,5 +1,4 @@
 import { defineConfig } from 'astro/config';
-import sitemap from '@astrojs/sitemap';
 import vercel from '@astrojs/vercel';
 
 // Pages are prerendered either way. On Vercel (VERCEL=1 during the build) the adapter is added and
@@ -18,6 +17,7 @@ export default defineConfig({
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   adapter: onVercel ? vercel() : undefined,
   build: { format: 'directory', inlineStylesheets: 'auto' },
-  integrations: [leadApi, sitemap({ filter: (p) => !p.includes('/404') && !p.includes('/api/'), changefreq: 'weekly', lastmod: new Date(), serialize: (i) => { const u = new URL(i.url).pathname; i.priority = u === '/' ? 1 : /agency-|company-|^\/services\/[^/]+\/$/.test(u) ? 0.9 : u.split('/').length > 4 ? 0.7 : 0.8; return i; } })],
+  // sitemap: src/pages/sitemap.xml.ts (pages + images + reels in one file)
+  integrations: [leadApi],
   vite: { assetsInclude: ['**/*.glsl', '**/*.frag', '**/*.vert'] },
 });

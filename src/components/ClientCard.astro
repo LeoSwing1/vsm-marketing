@@ -1,0 +1,21 @@
+---
+import type { Showcase } from '../content/extra';
+import { media, hasMedia } from '../lib/content';
+interface Props { c: Showcase }
+const { c } = Astro.props;
+const poster = c.reel.replace(/\.mp4$/, '.webp');
+---
+<a class={`project-card project-${c.tone}`} href={c.instagram} target="_blank" rel="noopener" data-category={c.category.toLowerCase()} data-cursor="Watch" data-track="client_instagram">
+  <div class="project-art" data-tilt data-video={hasMedia(c.reel) ? media(c.reel) : undefined}>
+    {hasMedia(poster) && <img class="case-cover" src={media(poster)} alt={`${c.client} reel by VSM Marketing`} loading="lazy" decoding="async" />}
+    <span class="project-index">{c.city}</span>
+    <div class={`art-shape shape-${c.tone}`}></div>
+    <span class="project-arrow" aria-hidden="true">↗</span>
+    <span class="art-caption">VSM® / {c.category.toUpperCase()}</span>
+  </div>
+  <div class="project-meta">
+    <div><p class="eyebrow">{c.category}</p><h3>{c.client}</h3></div>
+    <p>{c.sector}, {c.city}</p>
+  </div>
+  <div class="project-metrics">{c.did.map((d) => <span><small>{d}</small></span>)}</div>
+</a>

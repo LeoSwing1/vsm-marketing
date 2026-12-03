@@ -3,7 +3,9 @@ import Base from '../layouts/Base.astro';
 import SubHero from './SubHero.astro';
 import Faq from './Faq.astro';
 import ContactBand from './ContactBand.astro';
-import ProjectCard from './ProjectCard.astro';
+import ClientCard from './ClientCard.astro';
+import { showcase } from '../content/extra';
+import { hasMedia } from '../lib/content';
 import { getSite } from '../lib/content';
 import { localServices } from '../content/localServices';
 import { topics } from '../content/topics';
@@ -16,8 +18,8 @@ const svc = s.services.find((x) => x.slug === p.service)!;
 const office = s.offices.find((o) => o.city === p.city)!;
 const list = topics[p.service] ?? [];
 const sub = p.topics.map((n) => list.find((t) => t.name === n)).filter((t): t is (typeof list)[number] => !!t);
-const local = s.cases.filter((c) => (p.city === 'Meerut' ? c.city === 'Meerut' : c.city !== 'Meerut'));
-const proof = (local.length ? local : s.cases).slice(0, 2);
+const local = showcase.filter((c) => hasMedia(c.reel) && (p.city === 'Meerut' ? c.city === 'Meerut' : c.city !== 'Meerut'));
+const proof = (local.length ? local : showcase.filter((c) => hasMedia(c.reel))).slice(0, 2);
 const siblings = localServices.filter((x) => x.slug !== p.slug && (x.city === p.city || x.service === p.service));
 const cityPage = cities.find((c) => c.city === p.city);
 const url = `https://vsmgrowth.com/${p.slug}/`;
@@ -47,7 +49,7 @@ const schema = {
 
   <section class="section-pad">
     <div class="section-heading"><div><p class="eyebrow">Proof</p><h2 class="big-h split">Work from<br><em>near {p.city}.</em></h2></div><a class="under-link" href="/work/">All work <i>↗</i></a></div>
-    <div class="project-grid">{proof.map((c) => <ProjectCard c={c} i={s.cases.indexOf(c)} />)}</div>
+    <div class="project-grid">{proof.map((c) => <ClientCard c={c} />)}</div>
   </section>
 
   <section class="section-pad" style="padding-top:0">

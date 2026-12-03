@@ -20,12 +20,13 @@ import NotesFromStudio from '../components/NotesFromStudio.astro';
 import ReelStrip from '../components/ReelStrip.astro';
 import HeroTags from '../components/HeroTags.astro';
 import { getSite } from '../lib/content';
+import { reelVideos } from '../lib/videoSchema';
 const s = await getSite();
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: s.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 ---
-<Base home title="VSM Marketing | Revenue-Driven Digital Marketing Agency in Delhi, Noida & Meerut"
-  description="Drive smart revenue growth for your business with VSM Marketing: social media, Meta & Google Ads, SEO, video, websites and PR from one revenue-driven team in Meerut & Noida, since 2021."
-  schema={faqSchema}>
+<Base home title="VSM Marketing | Digital Marketing & SEO Agency, Meerut & Noida"
+  description="Drive smart revenue growth with VSM Marketing: reels, social media, Meta & Google Ads, SEO, websites and PR from one team in Meerut & Noida, since 2021."
+  schema={[faqSchema, reelVideos()]}>
   <section class="hero dark">
     <div class="hero-canvas" id="hero-canvas"></div>
     <div class="hero-copy">
@@ -68,7 +69,7 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
   <section class="section-pad" id="work">
     <div class="section-heading">
       <div><p class="eyebrow">02 / Selected work</p><h2 class="big-h split">Work that<br><em>moves the needle.</em></h2></div>
-      <a class="under-link" href="/work/">All projects <i>↗</i></a>
+      <a class="under-link" href="/work/">All work <i>↗</i></a>
     </div>
     <WorkGrid />
   </section>

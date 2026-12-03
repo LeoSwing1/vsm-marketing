@@ -3,7 +3,7 @@
  * Used in the browser (instant keyword answers) and on the server (context for Claude).
  */
 import { site } from './site';
-import { promise } from './extra';
+import { promise, showcase, brands } from './extra';
 
 export interface KbEntry { q: string; a: string; keys: string[]; link?: { label: string; href: string } }
 
@@ -22,7 +22,7 @@ export const kb: KbEntry[] = [
   { q: 'Office address', a: `${office}. ${site.hours}.`, keys: ['office', 'address', 'location', 'located', 'where', 'visit', 'meet', 'meerut', 'noida', 'map', 'directions', 'kahan'], link: { label: 'Get directions →', href: '/contact/' } },
   { q: 'Contact', a: `Call or WhatsApp ${site.phoneDisplay}, email ${site.email}. ${site.hours}.`, keys: ['contact', 'call', 'phone', 'number', 'whatsapp', 'email', 'mail', 'reach', 'timing', 'timings', 'hours', 'open', 'sunday', 'saturday'] },
   { q: 'Why VSM', a: `With every plan: ${promise.join('; ')}.`, keys: ['why', 'different', 'better', 'trust', 'revision', 'revisions', 'report', 'reports', 'team', 'in-house', 'cancel', 'contract', 'lock'] },
-  { q: 'Results and clients', a: `Some results: ${site.cases.map((c) => `${c.client} (${c.city}): ${c.result}`).join(' · ')}.`, keys: ['result', 'results', 'client', 'clients', 'case', 'work', 'portfolio', 'example', 'examples', 'proof', 'brands'], link: { label: 'See our work →', href: '/work/' } },
+  { q: 'Results and clients', a: `Brands we make reels and run social for include ${showcase.map((c) => `${c.client} (${c.city})`).join(', ')}, plus ${brands.length - showcase.length}+ more.`, keys: ['result', 'results', 'client', 'clients', 'case', 'work', 'portfolio', 'example', 'examples', 'proof', 'brands'], link: { label: 'See our work →', href: '/work/' } },
 ];
 
 /** Best local answer for a question, with a confidence score (0 = nothing). */
@@ -48,6 +48,6 @@ export function knowledgeText(): string {
     `Plans (per month + GST, no lock-in, ad budget separate): ${site.plans.map((p) => `${p.name} ${p.price} — ${p.includes.join(', ')}`).join(' | ')}.`,
     `Promise: ${promise.join('; ')}.`,
     `FAQs: ${[...site.faqs.map((f) => `${f.q} ${f.a}`), ...site.services.flatMap((s) => s.faqs.map(([q, a]) => `${q} ${a}`))].join(' ')}`,
-    `Case results: ${site.cases.map((c) => `${c.client}, ${c.city}: ${c.result}`).join('; ')}.`,
+    `Clients: ${brands.join(', ')}. Work shown on the site: ${showcase.map((c) => `${c.client} (${c.sector}, ${c.city})`).join('; ')}.`,
   ].join('\n');
 }

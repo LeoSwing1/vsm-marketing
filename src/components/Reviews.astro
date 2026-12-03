@@ -5,8 +5,11 @@ const s = await getSite();
 type Card = { kind: 'quote'; quote: string; name: string; role: string; initials: string; href?: string } | { kind: 'result'; value: string; label: string; client: string; href: string };
 const quotes: Card[] = testimonials.map((t) => ({ kind: 'quote', ...t }));
 const results: Card[] = s.cases.map((c) => ({ kind: 'result', value: c.stats[0].value, label: c.stats[0].label, client: c.client, href: `/work/${c.slug}/` }));
-const row1: Card[] = [quotes[0], results[0], quotes[1], results[1], quotes[2]];
-const row2: Card[] = [results[2], quotes[2], results[3], quotes[0], quotes[1]];
+// interleave quotes and case results, then split into two rows (works for any count)
+const mixed: Card[] = [];
+for (let i = 0; i < Math.max(quotes.length, results.length); i++) { if (quotes[i]) mixed.push(quotes[i]); if (results[i]) mixed.push(results[i]); }
+const row1: Card[] = mixed.filter((_, i) => i % 2 === 0);
+const row2: Card[] = [...mixed.filter((_, i) => i % 2 === 1)].reverse();
 ---
 <section class="dark reviews-x" id="reviews">
   <div class="aurora dark-aurora" aria-hidden="true"><i></i><i></i><i></i></div>

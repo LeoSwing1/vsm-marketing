@@ -4,9 +4,10 @@ import SubHero from '../../components/SubHero.astro';
 import WorkGrid from '../../components/WorkGrid.astro';
 import Marquee from '../../components/Marquee.astro';
 import ContactBand from '../../components/ContactBand.astro';
+import { reelVideos } from '../../lib/videoSchema';
 ---
-<Base title="Client Work & Case Studies | VSM Marketing" description="VSM Marketing case studies: Pushpdeep Collection, Hotel Quivira, KQ Salon & Academy and Deesha Couture. Reels, ads and local growth, with the numbers.">
-  <SubHero crumb={[{ label: 'Home', href: '/' }, { label: 'Work' }]} lead="Local brands, real budgets and the numbers that came back. Pick a project to see the problem, what we did and what changed.">Less noise.<br><em>More outcome.</em></SubHero>
+<Base title="Client Work | VSM Marketing" description="Reels and social media VSM Marketing makes for Domin8 Gym, Detailing Mafia, Millennium Kids School, RKGIT Ghaziabad and Chicago Pizza." schema={reelVideos(true)}>
+  <SubHero crumb={[{ label: 'Home', href: '/' }, { label: 'Work' }]} lead="Gyms, schools, institutes, car care and food brands across Meerut and Ghaziabad. Tap a card to see their page on Instagram.">Less noise.<br><em>More outcome.</em></SubHero>
   <section class="section-pad"><WorkGrid /></section>
   <Marquee />
   <ContactBand n="02" />

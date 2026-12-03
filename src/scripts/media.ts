@@ -7,21 +7,46 @@
  */
 /** Visitors on data saver or a slow connection get photos only: no reels are downloaded for them. */
 export const lite = (): boolean => {
+  // posters only when the visitor has asked to save data (Data Saver) or is on 2G; reels play everywhere else, as agreed
   const c = (navigator as unknown as { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-  return !!c?.saveData || /(^|-)2g|3g/.test(c?.effectiveType ?? '') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  return !!c?.saveData || /(^|-)2g$/.test(c?.effectiveType ?? '');
 };
 
 /** Every reel on the site shows its cover/poster for this long (1 s) after it comes into view, then starts playing. */
 export const PREVIEW_MS = 1000;
 
+/** Videos whose play() the browser refused (e.g. iPhone Low Power Mode); retried on the visitor's first tap. */
+const refused = new Set<HTMLVideoElement>();
+let unlockBound = false;
+const bindUnlock = () => {
+  if (unlockBound) return;
+  unlockBound = true;
+  const onScreen = (v: HTMLVideoElement) => { const r = v.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; };
+  const retry = () => refused.forEach((v) => {
+    if (!v.isConnected) { refused.delete(v); return; }
+    if (onScreen(v)) v.play().then(() => refused.delete(v)).catch(() => {});
+  });
+  ['pointerdown', 'touchstart', 'keydown'].forEach((t) => addEventListener(t, retry, { passive: true }));
+};
+
 /** Play `video()` once `el` has been on screen for PREVIEW_MS; pause as soon as it leaves. Returns a cleanup. */
 export function playWhenSeen(el: Element, video: () => HTMLVideoElement | null | undefined): () => void {
   let t = 0;
+  let seen = false;
+  bindUnlock();
+  // the video may still be on its way when the preview ends: keep checking while the card stays on screen
+  const tryPlay = () => {
+    if (!seen) return;
+    const v = video();
+    if (!v) { t = window.setTimeout(tryPlay, 250); return; }
+    v.play().then(() => refused.delete(v)).catch(() => refused.add(v));
+  };
   const io = new IntersectionObserver(([e]) => {
     clearTimeout(t);
-    if (e.isIntersecting) t = window.setTimeout(() => { video()?.play().catch(() => {}); }, PREVIEW_MS);
+    seen = e.isIntersecting;
+    if (seen) t = window.setTimeout(tryPlay, PREVIEW_MS);
     else video()?.pause();
-  }, { threshold: 0.4 });
+  }, { threshold: 0.25 });
   io.observe(el);
   return () => { clearTimeout(t); io.disconnect(); };
 }

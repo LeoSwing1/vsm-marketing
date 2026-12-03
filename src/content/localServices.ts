@@ -11,7 +11,7 @@ export interface LocalService {
 export const localServices: LocalService[] = [
   {
     slug: 'seo-company-meerut', service: 'seo', city: 'Meerut',
-    title: 'SEO Company in Meerut | Local SEO & Google Maps Ranking | VSM Marketing',
+    title: 'SEO Company in Meerut | Local SEO & Google Maps | VSM',
     h1: ['SEO company', 'in Meerut.'],
     description: 'SEO company in Meerut for local businesses: Google Maps ranking, Google Business Profile, technical SEO and content. Head office in Mangal Pandey Nagar. Free SEO audit.',
     intro: 'Most Meerut customers now find a shop, clinic or coaching centre by typing "near me" into Google. If you are not in the top three on the map for your category, those enquiries go to the business that is. We work from our head office in Mangal Pandey Nagar to get Meerut businesses onto that map and onto page one, with work you can check every month.',
@@ -31,7 +31,7 @@ export const localServices: LocalService[] = [
   },
   {
     slug: 'seo-company-noida', service: 'seo', city: 'Noida',
-    title: 'SEO Company in Noida | Technical & Local SEO Services | VSM Marketing',
+    title: 'SEO Company in Noida | Technical & Local SEO | VSM',
     h1: ['SEO company', 'in Noida.'],
     description: 'SEO services in Noida for startups, B2B companies and local businesses: technical SEO, content, Google Maps and lead tracking. Office in Sector 63. Free SEO audit.',
     intro: 'Noida search results are crowded: IT companies, builders, clinics and D2C brands all compete for the same first page. Our team in Sector 63 builds SEO that holds up there, starting with a technical base, then pages written for the questions your buyers ask, and tracking that ties rankings to real enquiries.',
@@ -51,7 +51,7 @@ export const localServices: LocalService[] = [
   },
   {
     slug: 'website-development-company-meerut', service: 'web-development', city: 'Meerut',
-    title: 'Website Development Company in Meerut | Fast, SEO-Ready Websites | VSM Marketing',
+    title: 'Website Development Company in Meerut | VSM Marketing',
     h1: ['Website development', 'company in Meerut.'],
     description: 'Website development company in Meerut: business websites, e-commerce stores and landing pages that load fast, rank on Google and bring enquiries. Razorpay & WhatsApp ready.',
     intro: 'A Meerut business website has one job: turn a Google search or an Instagram tap into a call, a WhatsApp message or an order. We design and build websites in-house at our Meerut office, mobile-first, fast on Indian networks, SEO-ready from day one, and connected to WhatsApp, Razorpay and your CRM.',
@@ -71,7 +71,7 @@ export const localServices: LocalService[] = [
   },
   {
     slug: 'website-development-company-noida', service: 'web-development', city: 'Noida',
-    title: 'Website Development Company in Noida | Business & E-commerce Websites | VSM Marketing',
+    title: 'Website Development Company in Noida | VSM Marketing',
     h1: ['Website development', 'company in Noida.'],
     description: 'Website development in Noida for startups, B2B firms and retail brands: fast websites, e-commerce, landing pages and CRM integrations. Office in Sector 63.',
     intro: 'For Noida startups and B2B companies, the website is often the first sales call. Our Sector 63 team builds sites that explain what you do in seconds, load fast on any phone, and send every enquiry straight into your CRM or WhatsApp, so no lead sits in an inbox.',
@@ -91,7 +91,7 @@ export const localServices: LocalService[] = [
   },
   {
     slug: 'social-media-marketing-agency-meerut', service: 'social-media', city: 'Meerut',
-    title: 'Social Media Marketing Agency in Meerut | Reels, Shoots & Instagram Growth | VSM Marketing',
+    title: 'Social Media Marketing Agency in Meerut | Reels | VSM',
     h1: ['Social media agency', 'in Meerut.'],
     description: 'Social media marketing agency in Meerut: reels, in-store shoots, Instagram and Facebook management and content calendars, made by our in-house Meerut crew.',
     intro: 'Meerut buyers scroll Instagram before they visit a showroom, book a salon or choose a banquet hall. Our crew shoots inside your shop, scripts reels in the Hinglish your customers speak, and runs your pages every week, so your brand shows up where Meerut is already looking.',
@@ -101,7 +101,7 @@ export const localServices: LocalService[] = [
       ['Page management', 'Posting, captions, hashtags, comments and DMs handled for you.'],
       ['Reports that matter', 'Reach, saves, profile visits and enquiries every month.'],
     ],
-    why: ['Local shoots across Meerut city, Cantt and Modipuram', 'Meerut clients: Pushpdeep Collection, Hotel Quivira, KQ Salon', 'Hinglish scripts that sound like your customers', 'Plans from ₹12,000 a month, no lock-in'],
+    why: ['Local shoots across Meerut city, Cantt and Modipuram', 'Meerut clients: Domin8 Gym, Detailing Mafia, Chicago Pizza', 'Hinglish scripts that sound like your customers', 'Plans from ₹12,000 a month, no lock-in'],
     topics: ['Reels strategy', 'Video production', 'Content calendar', 'Product shoots'],
     faqs: [
       ['How many reels do we get per month?', 'It depends on the plan; most Meerut brands start with 8–12 reels a month plus posts and stories.'],
@@ -111,7 +111,7 @@ export const localServices: LocalService[] = [
   },
   {
     slug: 'social-media-marketing-agency-noida', service: 'social-media', city: 'Noida',
-    title: 'Social Media Marketing Agency in Noida | Instagram, Reels & LinkedIn | VSM Marketing',
+    title: 'Social Media Marketing Agency in Noida | Reels | VSM',
     h1: ['Social media agency', 'in Noida.'],
     description: 'Social media marketing agency in Noida for brands, startups and B2B: Instagram reels, LinkedIn content, shoots and community management from our Sector 63 team.',
     intro: 'In Noida, social media has to work for two audiences: local customers on Instagram, and decision-makers on LinkedIn. Our Sector 63 team plans both, shoots reels at your office or store, and writes LinkedIn posts that make founders and companies look as good as they are.',
@@ -121,7 +121,7 @@ export const localServices: LocalService[] = [
       ['Community management', 'Comments, DMs and reviews answered on time, in your brand voice.'],
       ['Paid boosts', 'Meta and LinkedIn ads targeted by Noida sector, job title or industry.'],
     ],
-    why: ['Branch office in Sector 63, Noida', 'Shoots across Noida, Greater Noida and Ghaziabad', 'Instagram and LinkedIn under one plan', 'Ghaziabad client: Deesha Couture (3% → 22% engagement)'],
+    why: ['Branch office in Sector 63, Noida', 'Shoots across Noida, Greater Noida and Ghaziabad', 'Instagram and LinkedIn under one plan', 'Ghaziabad client: RKGIT'],
     topics: ['Reels strategy', 'Community management', 'Brand films', 'Content calendar'],
     faqs: [
       ['Do you manage LinkedIn for companies?', 'Yes. Company pages and founder profiles, with a monthly content plan.'],
@@ -131,7 +131,7 @@ export const localServices: LocalService[] = [
   },
   {
     slug: 'app-development-company-meerut', service: 'software-development', city: 'Meerut',
-    title: 'App & Software Development Company in Meerut | Custom CRM, Apps | VSM Marketing',
+    title: 'App Development Company in Meerut | CRM & Apps | VSM',
     h1: ['App & software development', 'in Meerut.'],
     description: 'Custom software and app development in Meerut: CRMs, billing and booking systems, dashboards and mobile apps built for how your business actually runs.',
     intro: 'Many Meerut businesses still run on registers, Excel and WhatsApp groups. We build simple software around how you already work: billing and stock for showrooms, admissions and fees for schools, bookings for salons and hotels, and dashboards that show the numbers you check every day.',
@@ -151,7 +151,7 @@ export const localServices: LocalService[] = [
   },
   {
     slug: 'app-development-company-noida', service: 'software-development', city: 'Noida',
-    title: 'App & Software Development Company in Noida | Web Apps, Dashboards | VSM Marketing',
+    title: 'App Development Company in Noida | Web Apps | VSM',
     h1: ['App & software development', 'in Noida.'],
     description: 'Web app, mobile app and SaaS development in Noida: dashboards, internal tools, integrations and automation for startups and growing companies. Sector 63 team.',
     intro: 'Noida startups and growing companies often need software faster than a big IT firm can quote for it. Our Sector 63 team ships focused web apps, internal tools and mobile apps in short phases, so you can put a working version in front of users in weeks and improve it from real feedback.',

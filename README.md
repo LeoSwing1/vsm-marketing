@@ -68,7 +68,7 @@ If Zoho is down or not configured, the visitor still gets a pre-written WhatsApp
 ## GA4 + Search Console
 - Set `PUBLIC_GA4_ID`. In GA4 > Admin > Events, mark `generate_lead` as a key event.
   Other events: `form_start`, `call`, `email`, `whatsapp`, `cta_hero`, `cta_header`, `plan_select`, `directions`, `reviews_open`.
-- Set `PUBLIC_GSC_VERIFICATION` (HTML tag method), deploy, verify, then submit `https://vsmgrowth.com/sitemap-index.xml`.
+- Set `PUBLIC_GSC_VERIFICATION` (HTML tag method), deploy, verify, then submit `https://vsmgrowth.com/sitemap.xml`.
 
 ## Sanity
     cd sanity && npm install && SANITY_STUDIO_PROJECT_ID=xxxx npm run dev
@@ -96,7 +96,8 @@ Set `PUBLIC_GOOGLE_PLACE_ID` and `PUBLIC_GOOGLE_PLACES_KEY` (Places API New, key
 ## Google Search Console + Google Business Profile (go-live checklist)
 
 1. **Search Console → Add property → Domain** `vsmgrowth.com`. Copy the TXT record → Cloudflare DNS → add TXT on `@` → Verify. (Optional URL-prefix fallback: set `PUBLIC_GSC_VERIFICATION` in Cloudflare Pages env and redeploy.)
-2. **Sitemaps** → submit `sitemap-index.xml` (54 URLs: home, 6 services, 30 topic pages, 4 city pages, work, legal).
+2. **Sitemaps** → submit `sitemap.xml` (every page, plus image and video entries for the reels). It is built from the same data as the pages, so new pages are listed automatically. The old `sitemap-index.xml` redirects here.
+   - After each deploy run `npm run indexnow` to ping Bing/Yandex (IndexNow). For Google: Search Console → URL Inspection → Request indexing for new pages.
 3. **URL Inspection → Request indexing** for `/`, `/services/`, and the 4 city pages first.
 4. **Settings → Associations** → link GA4 property (`PUBLIC_GA4_ID`).
 5. Check **Page experience / Core Web Vitals** after 28 days; check **Enhancements** for Breadcrumbs, FAQ, Local business.
