@@ -48,12 +48,28 @@ export const testimonials = [
   { quote: 'Boutique pehle sirf offline tha, VSM ne online orders start karwa diye. Ab all-India orders aa rahe hain.', name: 'Neha Kapoor', role: 'Owner — NK Boutique, Meerut', initials: 'NK' },
 ];
 
+/**
+ * Big numbers for the reviews slider. Agency figures are VSM's own; client figures are the public
+ * Instagram counts of pages VSM runs (checked 3 Dec 2026) — refresh them from the profiles, never round up.
+ */
+export const bigNumbers = [
+  { value: '8,345', label: 'Instagram followers on ASR Super, the franchise page we run', client: 'ASR Super Franchise', href: 'https://www.instagram.com/asrsuper_com/' },
+  { value: '50+', label: 'brands grown across Meerut, Noida & Delhi NCR', client: 'VSM Marketing', href: '/work/' },
+  { value: '5,088', label: 'Instagram followers on RKGIT Ghaziabad, with 3,153 posts', client: 'RKGIT Ghaziabad', href: 'https://www.instagram.com/rkgit_/' },
+  { value: '₹2Cr+', label: 'ad spend managed on Meta & Google', client: 'VSM Marketing', href: '/services/meta-google-ads/' },
+  { value: '2,132', label: 'Instagram followers on Domin8 Lifestyle Fitness', client: 'Domin8 Gym', href: 'https://www.instagram.com/domin8_lifestylefitness/' },
+  { value: '1,002', label: 'posts on the Millennium Kids School page', client: 'Millennium Kids School', href: 'https://www.instagram.com/millennium_kids_school/' },
+  { value: '4.9★', label: 'Google rating from 47 reviews', client: 'VSM Marketing', href: 'https://share.google/tWNXKK3oV4GFiah31' },
+  { value: '228', label: 'posts on The Detailing Mafia Meerut page', client: 'Detailing Mafia', href: 'https://www.instagram.com/thedetailingmafia_meerut/' },
+];
+
 /** "Trusted by" wall, as on the live site, plus other VSM clients. */
 /**
  * Office, team and shoot photos from the live vsmgrowth.com (public/media/office/).
  * Add more by dropping a file there and listing it here; a missing file is simply skipped.
  */
 export const gallery = [
+  { file: 'office/team-on-the-road.webp', alt: 'Team VSM on the road' },
   { file: 'office/noida-office-door.webp', alt: 'VSM Marketing, Noida office: H-207, Sector 63' },
   { file: 'office/team-noida.webp', alt: 'The VSM team at the Noida office' },
   { file: 'office/production-floor.webp', alt: 'Production floor at the VSM Meerut office' },
@@ -77,6 +93,7 @@ export const showcase: Showcase[] = [
   { client: 'Detailing Mafia', sector: 'Premium car detailing', city: 'Meerut', category: 'Automotive', reel: 'detailing-mafia-reel.mp4', instagram: 'https://www.instagram.com/thedetailingmafia_meerut/', did: ['Before / after reels', 'Customer reviews'], tone: 'peach' },
   { client: 'Millennium Kids School', sector: 'Pre-school & school', city: 'Meerut', category: 'Education', reel: 'millennium-reel.mp4', instagram: 'https://www.instagram.com/millennium_kids_school/', did: ['School tour reels', 'Event coverage'], tone: 'pink' },
   { client: 'RKGIT Ghaziabad', sector: 'Engineering & management institute', city: 'Ghaziabad', category: 'Education', reel: 'rkgit-reel.mp4', instagram: 'https://www.instagram.com/rkgit_/', did: ['Event films', 'Campus reels'], tone: 'lime' },
+  { client: 'ASR Super Franchise', sector: 'Doorstep car wash franchise', city: 'Delhi', category: 'Automotive', reel: 'asr-super-reel.mp4', instagram: 'https://www.instagram.com/asrsuper_com/', did: ['Service reels', 'Franchise marketing'], tone: 'lime' },
   { client: 'Chicago Pizza', sector: 'Pizza outlet', city: 'Meerut', category: 'Food', reel: 'chicago-pizza-reel.mp4', instagram: 'https://www.instagram.com/chicagopizzaganganagar/', did: ['Food reels', 'Outlet launch'], tone: 'peach' },
 ];
 
@@ -87,10 +104,10 @@ export const reels = [
   { file: 'domin8-reel.mp4', client: 'Domin8 Gym', tag: 'Gym launch reel · Meerut' },
   { file: 'detailing-mafia-reel.mp4', client: 'Detailing Mafia', tag: 'Car detailing · Meerut' },
   { file: 'detailing-mafia-reel-2.mp4', client: 'Detailing Mafia', tag: 'Customer review · Meerut' },
-  { file: 'asr-super-reel.mp4', client: 'ASR Super Franchise', tag: 'Franchise reel' },
+  { file: 'asr-super-reel.mp4', client: 'ASR Super Franchise', tag: 'Interior deep clean · Delhi' },
   { file: 'millennium-reel.mp4', client: 'Millennium Kids School', tag: 'School tour reel' },
   { file: 'millennium-reel-2.mp4', client: 'Millennium Kids School', tag: 'Dussehra celebration' },
-  { file: 'crystal-group-reel.mp4', client: 'Crystal Group', tag: 'Brand reel' },
+  { file: 'crystal-group-reel.mp4', client: 'Crystal Group', tag: 'Construction & real estate' },
   { file: 'rkgit-reel.mp4', client: 'RKGIT Ghaziabad', tag: 'AECE 2026 conference' },
   { file: 'rkgit-reel-2.mp4', client: 'RKGIT Ghaziabad', tag: 'GESET 2026 event' },
   { file: 'chicago-pizza-reel.mp4', client: 'Chicago Pizza', tag: 'Food reel · Meerut' },

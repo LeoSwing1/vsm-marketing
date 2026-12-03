@@ -1,13 +1,16 @@
 ---
 import { getSite } from '../lib/content';
-import { testimonials } from '../content/extra';
+import { testimonials, bigNumbers } from '../content/extra';
 const s = await getSite();
 type Card = { kind: 'quote'; quote: string; name: string; role: string; initials: string; href?: string } | { kind: 'result'; value: string; label: string; client: string; href: string };
 const quotes: Card[] = testimonials.map((t) => ({ kind: 'quote', ...t }));
-const results: Card[] = s.cases.map((c) => ({ kind: 'result', value: c.stats[0].value, label: c.stats[0].label, client: c.client, href: `/work/${c.slug}/` }));
-// interleave quotes and case results, then split into two rows (works for any count)
+const results: Card[] = bigNumbers.map((b) => ({ kind: 'result', ...b }));
+// spread the quotes evenly between the big-number cards, then split into two rows (works for any count)
 const mixed: Card[] = [];
-for (let i = 0; i < Math.max(quotes.length, results.length); i++) { if (quotes[i]) mixed.push(quotes[i]); if (results[i]) mixed.push(results[i]); }
+const every = Math.max(1, Math.round(results.length / Math.max(1, quotes.length)));
+let qi = 0;
+results.forEach((r, i) => { if (i % every === 0 && qi < quotes.length) mixed.push(quotes[qi++]); mixed.push(r); });
+while (qi < quotes.length) mixed.push(quotes[qi++]);
 const row1: Card[] = mixed.filter((_, i) => i % 2 === 0);
 const row2: Card[] = [...mixed.filter((_, i) => i % 2 === 1)].reverse();
 ---
@@ -35,8 +38,8 @@ const row2: Card[] = [...mixed.filter((_, i) => i % 2 === 1)].reverse();
               <figcaption><span class="t-av">{c.initials}</span><span><b>{c.name}</b><small>{c.role}</small><em class="t-verified">✓ Verified client</em></span></figcaption>
             </figure>
           ) : (
-            <a class="rx-card rx-result" href={c.href} aria-hidden={dup ? 'true' : undefined} tabindex={dup ? -1 : undefined} data-cursor="View">
-              <strong>{c.value}</strong><span>{c.label}</span><small>{c.client} · case study ↗</small>
+            <a class="rx-card rx-result" href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel={c.href.startsWith('http') ? 'noopener' : undefined} aria-hidden={dup ? 'true' : undefined} tabindex={dup ? -1 : undefined} data-cursor="View">
+              <strong>{c.value}</strong><span>{c.label}</span><small>{c.client} ↗</small>
             </a>
           )))}
         </div>

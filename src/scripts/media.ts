@@ -95,7 +95,14 @@ export function initMedia(): void {
     if (e.isIntersecting) { viewIo.unobserve(e.target); queue(e.target as HTMLElement); }
   }), { rootMargin: '0px 200px 0px 200px', threshold: 0.01 });
   slots.filter((s) => s.dataset.play === 'view').forEach((s) => { if (!lite()) viewIo.observe(s); });
-  slots.filter((s) => !s.dataset.play).forEach((s) => (s.classList.contains('gallery-item') ? load(s) : io.observe(s)));
+  slots.filter((s) => !s.dataset.play && !s.classList.contains('gallery-item')).forEach((s) => io.observe(s));
+  // gallery photos sit in a sideways strip: load them all together once the strip is ~1 screen away (not at page load)
+  const galleryItems = slots.filter((s) => s.classList.contains('gallery-item'));
+  const strip = galleryItems[0]?.closest('section') ?? galleryItems[0]?.parentElement;
+  if (strip) {
+    const gIo = new IntersectionObserver(([e]) => { if (e.isIntersecting) { gIo.disconnect(); galleryItems.forEach(load); } }, { rootMargin: '900px 0px' });
+    gIo.observe(strip);
+  }
 
   document.querySelectorAll<HTMLElement>('[data-logo]').forEach((li) => {
     const img = new Image();

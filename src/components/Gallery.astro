@@ -1,13 +1,18 @@
 ---
 import { gallery } from '../content/extra';
+import { hasMedia } from '../lib/content';
 interface Props { dark?: boolean }
 const { dark = false } = Astro.props;
+// only photos that exist are rendered, so the strip can stay visible and load lazily on approach
+const photos = gallery.filter((g) => hasMedia(g.file));
 ---
+{photos.length > 0 && (
 <section class:list={['gallery-section section-pad', { dark }]} aria-labelledby="inside-vsm">
   <div class="section-heading"><div><p class="eyebrow">Inside VSM</p><h2 class="big-h split" id="inside-vsm">Real team. <em>Real studio.</em></h2></div><p class="muted" style="max-width:360px">Our Meerut headquarters and Noida branch, where every reel, ad and website is made in-house.</p></div>
   <div class="gallery-grid">
-    {gallery.map((g) => (
+    {photos.map((g) => (
       <figure class="gallery-item media" data-src={`/media/${g.file}`} data-alt={g.alt}><figcaption>{g.alt}</figcaption></figure>
     ))}
   </div>
 </section>
+)}
