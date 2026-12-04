@@ -43,7 +43,7 @@ export const topics: Record<string, Topic[]> = {
     },
     {
       slug: 'content-calendar', name: 'Content calendar', title: 'A month of content, planned before it starts',
-      intro: 'No more "what do we post today?". Every month you get a dated calendar of posts, reels and stories, built on content pillars, festivals, offers and what worked last month.',
+      intro: 'No more guessing what to post today. Every month you get a dated calendar of posts, reels and stories, built on content pillars, festivals, offers and what worked last month.',
       includes: ['3–4 content pillars for your brand', 'Dated monthly calendar (posts, reels, stories)', 'Festival and season planning', 'Captions and hashtags written in advance', 'Approval flow on WhatsApp', 'Monthly review and next-month plan'],
       steps: [['Pillars', 'Offers, proof, behind-the-scenes, education: the themes your brand repeats.'], ['Plan', 'A calendar mapped to dates, festivals and launches.'], ['Approve', 'You review the month in one go on WhatsApp.'], ['Publish & review', 'We post on schedule and adjust next month from the data.']],
       forWho: ['Teams posting without a plan', 'Brands with seasonal peaks', 'Owners short on time', 'Multi-branch businesses'],

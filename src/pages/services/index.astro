@@ -9,7 +9,7 @@ import TagLinks from '../../components/TagLinks.astro';
 const { services } = await getSite();
 const schema = { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: services.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://vsmgrowth.com/services/${s.slug}/`, name: s.name })) };
 ---
-<Base title="Digital Marketing Services | VSM Marketing" description="Social media & video production, Meta & Google Ads, SEO, websites, software & app development and PR. What each VSM service includes, how it runs and what it costs." schema={schema}>
+<Base title="Digital Marketing Services in Meerut, Noida & Delhi | VSM" description="Social media, video, Meta & Google Ads, SEO, websites, software and PR from VSM Marketing in Meerut, Noida & Delhi. What each service includes and costs." keywords="digital marketing services in Meerut, digital marketing services in Noida, digital marketing services in Delhi, social media marketing, Meta Ads, Google Ads, SEO services, website development, app development, PR, VSM Marketing" schema={schema}>
   <SubHero crumb={[{ label: 'Home', href: '/' }, { label: 'Services' }]} lead="Six services, one team. Take one, or let us run all of it. Open any service to see deliverables, how we run it and the questions people ask first." cta={{ label: 'Talk to a growth specialist', href: '/contact/' }}>Marketing built<br><em>around outcomes.</em></SubHero>
   <section class="section-pad">
     {services.map((s) => (

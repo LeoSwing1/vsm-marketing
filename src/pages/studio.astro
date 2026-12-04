@@ -5,15 +5,18 @@ import Approach from '../components/Approach.astro';
 import ContactBand from '../components/ContactBand.astro';
 import Marquee from '../components/Marquee.astro';
 import Team from '../components/Team.astro';
-import Gallery from '../components/Gallery.astro';
 import Certified from '../components/Certified.astro';
 import Different from '../components/Different.astro';
 import { getSite } from '../lib/content';
 const s = await getSite();
 ---
-<Base title="About VSM Marketing | Studio in Meerut & Noida" description="VSM Marketing is a digital growth studio started in Meerut in 2021 by Vishant and Sushant Malik, with a branch in Noida. Strategy, content, ads, SEO, film and web.">
+<Base title="About VSM Marketing | Digital Agency in Meerut, Noida & Delhi" description="VSM Marketing is a digital marketing agency started in Meerut in 2021 by Vishant and Sushant Malik, with a second office in Noida, serving Delhi NCR." keywords="about VSM Marketing, VSM Marketing team, Vishant Malik, Sushant Malik, digital marketing agency Meerut, digital marketing agency Noida">
   <SubHero crumb={[{ label: 'Home', href: '/' }, { label: 'Studio' }]} lead="A digital marketing studio started in Meerut in 2021, with a branch in Noida, serving businesses across India.">Small enough<br>to care. <em>Built to move.</em></SubHero>
-  <figure class="studio-photo media" data-src="/media/office/team-at-work.webp" data-alt="The VSM team at work in Sector 63, Noida" style="margin-top:5vw"><div class="ph"></div><figcaption>NOIDA STUDIO</figcaption></figure>
+  <div class="studio-trio" style="margin-top:5vw">
+    <figure class="studio-shot media" data-src="/media/office/team-at-work.webp" data-alt="The VSM team at work in Sector 63, Noida"><div class="ph"></div><figcaption>Noida studio</figcaption></figure>
+    <figure class="studio-shot media" data-src="/media/office/production-floor.webp" data-alt="Production floor at the VSM Meerut office"><div class="ph"></div><figcaption>Meerut production floor</figcaption></figure>
+    <figure class="studio-shot media" data-src="/media/office/client-consultation.webp" data-alt="Client consultation at VSM Marketing"><div class="ph"></div><figcaption>Client consultation</figcaption></figure>
+  </div>
   <section class="section-pad">
     <div class="intro-grid" style="margin-top:0">
       <h2 class="big-h split">Make the work<br><em>mean something.</em></h2>
@@ -28,7 +31,6 @@ const s = await getSite();
     {s.stats.map((x) => <div class="proof-item"><strong data-count>{x.value}</strong><span>{x.label}</span></div>)}
   </section>
   <Team />
-  <Gallery />
   <Different />
   <Certified />
   <section class="dark section-pad">

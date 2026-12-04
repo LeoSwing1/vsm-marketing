@@ -1,0 +1,32 @@
+---
+/** /sitemap/ — every page on the site for people (search engines read /sitemap.xml). Built from the same data as the pages. */
+import Base from '../layouts/Base.astro';
+import SubHero from '../components/SubHero.astro';
+import { getSite } from '../lib/content';
+import { topics } from '../content/topics';
+import { cities } from '../content/cities';
+import { localServices } from '../content/localServices';
+import { notes } from '../content/notes';
+const site = await getSite();
+const groups: { title: string; links: { label: string; href: string }[] }[] = [
+  { title: 'Main pages', links: [{ label: 'Home', href: '/' }, { label: 'Studio', href: '/studio/' }, { label: 'Work', href: '/work/' }, { label: 'Services', href: '/services/' }, { label: 'Journal', href: '/journal/' }, { label: 'Contact', href: '/contact/' }] },
+  ...site.services.map((s) => ({ title: s.name, links: [{ label: `${s.name} overview`, href: `/services/${s.slug}/` }, ...(topics[s.slug] ?? []).map((t) => ({ label: t.name, href: `/services/${s.slug}/${t.slug}/` }))] })),
+  { title: 'Digital marketing by city', links: cities.map((c) => ({ label: `Digital marketing agency in ${c.city}`, href: `/${c.slug}/` })) },
+  { title: 'Services by city', links: localServices.map((l) => ({ label: l.title.split(' | ')[0], href: `/${l.slug}/` })) },
+  { title: 'Journal', links: notes.map((n) => ({ label: n.title, href: `/journal/${n.slug}/` })) },
+  { title: 'Legal', links: [{ label: 'Privacy policy', href: '/privacy-policy/' }, { label: 'Terms of service', href: '/terms/' }, { label: 'Refund policy', href: '/refund-policy/' }] },
+];
+---
+<Base title="Sitemap | All Pages on VSM Marketing" description="Every page on vsmgrowth.com: VSM Marketing services, city pages for Meerut, Noida, Ghaziabad and Delhi, client work, journal and contact." keywords="VSM Marketing sitemap, vsmgrowth.com pages, digital marketing services Meerut Noida Delhi">
+  <SubHero crumb={[{ label: 'Home', href: '/' }, { label: 'Sitemap' }]} lead="Every page on the site, in one place.">Sitemap</SubHero>
+  <section class="section-pad">
+    <div class="html-sitemap">
+      {groups.map((g) => (
+        <div>
+          <h2>{g.title}</h2>
+          <ul>{g.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>

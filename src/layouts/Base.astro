@@ -8,8 +8,9 @@ import WhatsAppFab from '../components/WhatsAppFab.astro';
 import CompetitorBot from '../components/CompetitorBot.astro';
 import { getSite } from '../lib/content';
 
-interface Props { title: string; description: string; image?: string; schema?: object | object[]; home?: boolean }
-const { title: rawTitle, description: rawDescription, image = '/og-image.jpg', schema, home = false } = Astro.props;
+interface Props { title: string; description: string; socialDescription?: string; keywords?: string; image?: string; schema?: object | object[]; home?: boolean }
+const { title: rawTitle, description: rawDescription, socialDescription, keywords: pageKeywords, image = '/og-image.jpg', schema, home = false } = Astro.props;
+const keywords = pageKeywords ?? 'digital marketing agency in Meerut, digital marketing agency in Noida, digital marketing agency in Delhi, social media marketing, Meta Ads, SEO, website development, VSM Marketing';
 /** Google shows ~60 characters of a title: drop the brand suffix when the title would be cut. */
 const title = rawTitle.length > 62 ? rawTitle.replace(/\s+\|\s+VSM (Marketing|Journal)$/, '') : rawTitle;
 /** Google shows ~155 characters of a description: end at a sentence (or word) inside that. */
@@ -17,9 +18,10 @@ const clip = (t: string, max = 158) => {
   if (t.length <= max) return t;
   const cut = t.slice(0, max);
   const dot = cut.lastIndexOf('. ');
-  return dot > 90 ? cut.slice(0, dot + 1) : cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:–—-]$/, '') + '…';
+  return dot > 125 ? cut.slice(0, dot + 1) : cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:–—-]$/, '') + '…';
 };
-const description = clip(rawDescription);
+const description = clip(rawDescription.replace(/\.{2,}/g, '.').replace(/\s+/g, ' ').trim());
+const social = socialDescription ?? description;
 const site = await getSite();
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
@@ -62,6 +64,7 @@ const noindex = Astro.url.pathname.startsWith('/404');
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title}</title>
   <meta name="description" content={description}>
+  <meta name="keywords" content={keywords}>
   <link rel="canonical" href={canonical}>
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
   <meta name="theme-color" content="#111110">
@@ -70,9 +73,9 @@ const noindex = Astro.url.pathname.startsWith('/404');
   <meta name="geo.region" content="IN-UP"><meta name="geo.placename" content="Meerut, Noida"><meta name="geo.position" content="28.9845;77.7064"><meta name="ICBM" content="28.9845, 77.7064">
   <meta name="author" content="VSM Marketing">
   <meta property="og:type" content="website"><meta property="og:locale" content="en_IN"><meta property="og:site_name" content="VSM Marketing">
-  <meta property="og:url" content={canonical}><meta property="og:title" content={title}><meta property="og:description" content={description}>
+  <meta property="og:url" content={canonical}><meta property="og:title" content={title}><meta property="og:description" content={social}>
   <meta property="og:image" content={ogImage}><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content={title}><meta name="twitter:description" content={description}><meta name="twitter:image" content={ogImage}><meta property="og:image:alt" content="VSM Marketing — digital marketing agency, Meerut & Noida">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content={title}><meta name="twitter:description" content={social}><meta name="twitter:image" content={ogImage}><meta property="og:image:alt" content="VSM Marketing, digital marketing agency in Meerut, Noida & Delhi">
   {GSC && <meta name="google-site-verification" content={GSC}>}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

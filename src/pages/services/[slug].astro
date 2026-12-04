@@ -1,4 +1,5 @@
 ---
+import { fitDescription } from '../../lib/seo';
 import Base from '../../layouts/Base.astro';
 import SubHero from '../../components/SubHero.astro';
 import Faq from '../../components/Faq.astro';
@@ -29,8 +30,8 @@ const schema = {
 const [first, ...rest] = s.name.split(' ');
 const d = deep[s.slug];
 ---
-<Base title={`${s.name} in Meerut & Noida | VSM Marketing`} description={`${s.desc} Deliverables, process and FAQs for VSM's ${s.name.toLowerCase()} service.`} schema={schema}>
-  <SubHero crumb={[{ label: 'Home', href: '/' }, { label: 'Services', href: '/services/' }, { label: s.n }]} lead={s.desc} cta={{ label: `Discuss ${s.short.toLowerCase()}`, href: `/contact/?service=${s.id}` }}>{first}<br><em>{rest.join(' ')}</em></SubHero>
+<Base title={`${s.name} in Meerut, Noida & Delhi | VSM Marketing`} description={fitDescription(s.desc, [`${s.name} in Meerut, Noida & Delhi by VSM Marketing.`, `VSM Marketing, Meerut, Noida & Delhi.`])} keywords={`${s.name.toLowerCase()} in Meerut, ${s.name.toLowerCase()} in Noida, ${s.name.toLowerCase()} in Delhi, ${s.tags.join(', ').toLowerCase()}, VSM Marketing`} schema={schema}>
+  <SubHero crumb={[{ label: 'Home', href: '/' }, { label: 'Services', href: '/services/' }, { label: s.name }]} lead={s.desc} cta={{ label: `Discuss ${s.short.toLowerCase()}`, href: `/contact/?service=${s.id}` }}>{first}<br><em>{rest.join(' ')}</em></SubHero>
   <section class="section-pad svc-intro">
     <div class="intro-grid" style="margin-top:0">
       <div><p class="eyebrow">Overview</p><p class="large-copy" style="margin-top:24px">{d.intro}</p><TagLinks service={s.slug} tags={s.tags} /></div>

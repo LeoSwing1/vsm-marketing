@@ -1,4 +1,5 @@
 ---
+import { fitDescription } from '../../../lib/seo';
 import Base from '../../../layouts/Base.astro';
 import SubHero from '../../../components/SubHero.astro';
 import Faq from '../../../components/Faq.astro';
@@ -29,8 +30,13 @@ const schema = {
 };
 const words = t.title.split(' ');
 const cut = Math.ceil(words.length / 2);
+const titleCase = (x: string) => x.replace(/\b([a-z])/g, (m) => m.toUpperCase()).replace(/\(Pwa\)/, '(PWA)');
+// search-friendly name for titles, and a description that ends on a full sentence (≤158 characters)
+const seoNames: Record<string, string> = { Performance: 'Website Speed & Performance', Razorpay: 'Razorpay Integration', Integrations: 'Software Integration', Automation: 'Business Automation', 'E-commerce': 'E-commerce Website' };
+const seoName = seoNames[t.name] ?? titleCase(t.name);
+const seoDesc = fitDescription(t.intro, [`VSM Marketing offers ${seoName} services in Meerut, Noida & Delhi.`, `${seoName} by VSM Marketing in Meerut, Noida & Delhi.`, `VSM Marketing, Meerut, Noida & Delhi.`]);
 ---
-<Base title={`${t.name} in Meerut & Noida | VSM Marketing`} description={`${t.intro.split('. ')[0]}. ${t.name} by VSM, part of ${s.name}.`} schema={schema}>
+<Base title={`${seoName} Services in Meerut, Noida & Delhi | VSM Marketing`} description={seoDesc} keywords={`${t.name.toLowerCase()} in Meerut, ${t.name.toLowerCase()} in Noida, ${t.name.toLowerCase()} in Delhi, ${t.name.toLowerCase()} agency, ${s.name.toLowerCase()}, VSM Marketing`} schema={schema}>
   <SubHero crumb={[{ label: 'Home', href: '/' }, { label: 'Services', href: '/services/' }, { label: s.name, href: `/services/${s.slug}/` }, { label: t.name }]} lead={t.intro} cta={{ label: `Talk about ${t.name.toLowerCase()}`, href: `/contact/?service=${s.id}` }}>{words.slice(0, cut).join(' ')}<br><em>{words.slice(cut).join(' ')}</em></SubHero>
   <section class="section-pad">
     <div class="intro-grid" style="margin-top:0">

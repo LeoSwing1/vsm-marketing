@@ -32,8 +32,8 @@ const schema = {
   ],
 };
 ---
-<Base title={p.title} description={p.description} schema={schema}>
-  <SubHero crumb={[{ label: 'Home', href: '/' }, { label: svc.name, href: `/services/${svc.slug}/` }, { label: p.city }]} lead={p.intro} cta={{ label: `Get a free ${svc.short} audit`, href: `/contact/?service=${encodeURIComponent(svc.name)}&industry=${p.city}` }}>{p.h1[0]}<br><em>{p.h1[1]}</em></SubHero>
+<Base title={p.title} description={p.description} keywords={`${p.title.split(" | ")[0].toLowerCase()}, best ${p.title.split(" | ")[0].toLowerCase()}, ${svc.name.toLowerCase()} in ${p.city}, VSM Marketing ${p.city}`} schema={schema}>
+  <SubHero crumb={[{ label: 'Home', href: '/' }, { label: 'Services', href: '/services/' }, { label: svc.name, href: `/services/${svc.slug}/` }, { label: p.city }]} lead={p.intro} cta={{ label: `Get a free ${svc.short} audit`, href: `/contact/?service=${encodeURIComponent(svc.name)}&industry=${p.city}` }}>{p.h1[0]}<br><em>{p.h1[1]}</em></SubHero>
 
   <section class="section-pad">
     <div class="section-heading"><div><p class="eyebrow">What you get</p><h2 class="big-h split">{svc.name} for<br><em>{p.city} businesses.</em></h2></div></div>

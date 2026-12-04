@@ -1,4 +1,5 @@
 ---
+import { fitDescription } from '../../lib/seo';
 import Base from '../../layouts/Base.astro';
 import SubHero from '../../components/SubHero.astro';
 import NotesFromStudio from '../../components/NotesFromStudio.astro';
@@ -12,7 +13,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'BlogPosting', headl
   author: { '@type': 'Organization', name: 'VSM Marketing', url: 'https://vsmgrowth.com/' }, publisher: { '@id': 'https://vsmgrowth.com/#org' },
   image: 'https://vsmgrowth.com/og-image.jpg', mainEntityOfPage: `https://vsmgrowth.com/journal/${n.slug}/`, articleSection: n.tag };
 ---
-<Base title={`${n.title} | VSM Journal`} description={n.dek} schema={schema}>
+<Base title={`${n.title} | VSM Journal`} description={fitDescription(n.dek, ['Notes from VSM Marketing, Meerut & Noida.', 'By VSM Marketing.'])} keywords={`${n.tag.toLowerCase()}, ${n.title.toLowerCase()}, digital marketing tips, VSM Marketing`} schema={schema}>
   <SubHero crumb={[{ label: 'Home', href: '/' }, { label: 'Journal', href: '/journal/' }, { label: n.tag }]} lead={n.dek}>{n.title}</SubHero>
   <article class="note-article section-pad">
     <p class="note-meta">{n.tag} · {fmtDate(n.date)} · {n.read} read · VSM Marketing</p>

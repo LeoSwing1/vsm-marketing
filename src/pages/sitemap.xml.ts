@@ -56,6 +56,7 @@ export const GET: APIRoute = async () => {
     { path: '/contact/', priority: 0.8, changefreq: 'yearly' },
     { path: '/journal/', priority: 0.7, changefreq: 'weekly', lastmod: notes.map((n) => n.date).sort().at(-1) },
     ...notes.map((n): Entry => ({ path: `/journal/${n.slug}/`, priority: 0.6, changefreq: 'yearly', lastmod: n.date })),
+    { path: '/sitemap/', priority: 0.4, changefreq: 'monthly' },
     { path: '/privacy-policy/', priority: 0.3, changefreq: 'yearly', lastmod: '2026-11-21' },
     { path: '/refund-policy/', priority: 0.3, changefreq: 'yearly', lastmod: '2026-11-21' },
     { path: '/terms/', priority: 0.3, changefreq: 'yearly', lastmod: '2026-11-21' },

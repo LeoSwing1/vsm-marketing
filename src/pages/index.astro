@@ -24,8 +24,10 @@ import { reelVideos } from '../lib/videoSchema';
 const s = await getSite();
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: s.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 ---
-<Base home title="VSM Marketing | Digital Marketing & SEO Agency, Meerut & Noida"
-  description="Drive smart revenue growth with VSM Marketing: reels, social media, Meta & Google Ads, SEO, websites and PR from one team in Meerut & Noida, since 2021."
+<Base home title="VSM MARKETING | Best Digital Marketing Agency in Meerut, Noida & Delhi"
+  description="VSM Marketing is a digital marketing agency in Meerut, Noida & Delhi for Meta Ads, SEO, social media, video and websites. 4.9★ from 47 Google reviews."
+  socialDescription="VSM Marketing is a digital marketing agency in Meerut, Noida & Delhi. We offer Meta Ads, SEO, Social Media, PPC, Video, Online Reputation Management, Website Designing and Development Services."
+  keywords="best digital marketing agency in Meerut, digital marketing agency in Noida, digital marketing agency in Delhi, Meta Ads agency, SEO company Meerut, social media marketing agency, PPC, video production, online reputation management, website designing and development, VSM Marketing"
   schema={[faqSchema, reelVideos()]}>
   <section class="hero dark">
     <div class="hero-canvas" id="hero-canvas"></div>
