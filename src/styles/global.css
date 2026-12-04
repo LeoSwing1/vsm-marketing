@@ -354,7 +354,8 @@ html.has-cursor input, html.has-cursor textarea, html.has-cursor select, html.ha
 html.has-cursor iframe { cursor: auto !important; }
 
 /* reveal helpers (only with JS) */
-.js .split .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.js .split .w { display: inline-block; overflow: hidden; vertical-align: top; padding: .1em .2em .22em .16em; margin: -.1em -.2em -.22em -.16em; }
+/* the reveal mask is wider than the word on every side, so tight tracking, italic overhangs and descenders (o, g, y, f) are never cut */
 .js .split .w > span { display: inline-block; will-change: transform; }
 
 /* view transitions */

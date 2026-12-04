@@ -4,7 +4,7 @@ import SubHero from './SubHero.astro';
 interface Props { title: string; description: string; updated: string }
 const { title, description, updated } = Astro.props;
 ---
-<Base title={`${title} | VSM Marketing`} description={`${description} VSM Marketing, Meerut, Noida & Delhi.`}>
+<Base title={`${title} | VSM Marketing`} description={`${description} VSM Marketing, Meerut, Noida & Delhi.`} keywords={`VSM Marketing ${title.toLowerCase()}, vsmgrowth.com ${title.toLowerCase()}, digital marketing agency ${title.toLowerCase()}`}>
   <SubHero crumb={[{ label: 'Home', href: '/' }, { label: 'Legal' }]}>{title}</SubHero>
   <article class="legal"><div class="inner"><p class="updated">Last updated {updated}</p><slot /></div></article>
 </Base>

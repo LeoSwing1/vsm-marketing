@@ -25,8 +25,8 @@ const s = await getSite();
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: s.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 ---
 <Base home title="VSM MARKETING | Best Digital Marketing Agency in Meerut, Noida & Delhi"
-  description="VSM Marketing is a digital marketing agency in Meerut, Noida & Delhi for Meta Ads, SEO, social media, video and websites. 4.9★ from 47 Google reviews."
-  socialDescription="VSM Marketing is a digital marketing agency in Meerut, Noida & Delhi. We offer Meta Ads, SEO, Social Media, PPC, Video, Online Reputation Management, Website Designing and Development Services."
+  description="VSM Marketing is a digital marketing agency in Meerut, Noida & Delhi. We offer Meta Ads, SEO, Social Media, PPC, Video, Online Reputation Management, Website Designing and Development Services."
+  exactDescription
   keywords="best digital marketing agency in Meerut, digital marketing agency in Noida, digital marketing agency in Delhi, Meta Ads agency, SEO company Meerut, social media marketing agency, PPC, video production, online reputation management, website designing and development, VSM Marketing"
   schema={[faqSchema, reelVideos()]}>
   <section class="hero dark">
