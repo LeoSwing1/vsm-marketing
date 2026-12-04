@@ -11,10 +11,10 @@ export const heroTags = [
 ];
 
 export const pillars = [
-  { name: 'Attention', line: 'Content and reels people actually stop scrolling for.' },
-  { name: 'Performance', line: 'Ads where every rupee is tracked and every result reported.' },
-  { name: 'Growth', line: 'Funnels that turn followers and clicks into revenue.' },
-];
+  { kicker: 'Get noticed', name: 'Attract', line: 'Creative strategies and powerful content that make people stop, notice and remember your brand.' },
+  { kicker: 'Get results', name: 'Convert', line: 'Performance-driven campaigns that turn audience attention into qualified leads and customers.' },
+  { kicker: 'Get bigger', name: 'Scale', line: 'Strategic growth solutions that transform business potential into measurable success.' },
+]
 
 export const different = [
   { value: '5+', title: 'Years in the game', line: "Since 2021, we've helped 50+ businesses across Meerut, Noida and Delhi NCR build a digital presence that actually converts. Not theory: real revenue." },
@@ -34,9 +34,11 @@ export const badges = [
   { icon: 'trend', title: '₹2Cr+ Ad Spend', sub: 'Managed profitably' },
 ];
 
-export const team = [
-  { initials: 'VM', photo: 'team/vishant-malik.webp', name: 'Vishant Malik', role: 'Co-Founder & Lead Strategist', line: 'Built VSM from a laptop in Meerut to a full-service agency serving 50+ brands. Personally leads campaign strategy, client acquisition and business growth across every vertical.', founder: true },
-  { initials: 'SM', photo: 'team/sushant-malik.webp', name: 'Sushant Malik', role: 'Co-Founder & Creative Director', line: 'Drives the creative engine, from content strategy and video production to ad creatives and brand identity. Makes sure every piece of content that leaves VSM meets the highest quality bar.', founder: true },
+/** `photo` is optional: add 'team/<name>.webp' to show a photo instead of initials. */
+export interface TeamMember { name: string; role: string; line: string; initials?: string; icon?: string; photo?: string; founder?: boolean }
+export const team: TeamMember[] = [
+  { initials: 'VM', name: 'Vishant Malik', role: 'Co-Founder & Lead Strategist', line: 'Built VSM from a laptop in Meerut to a full-service agency serving 50+ brands. Personally leads campaign strategy, client acquisition and business growth across every vertical.', founder: true },
+  { initials: 'SM', name: 'Sushant Malik', role: 'Co-Founder & Creative Director', line: 'Drives the creative engine, from content strategy and video production to ad creatives and brand identity. Makes sure every piece of content that leaves VSM meets the highest quality bar.', founder: true },
   { icon: 'palette', name: 'Design Team', role: 'Graphic & Motion Design', line: 'Custom creatives for every brand, with no templates and no shortcuts. Social media graphics, ad creatives, brand identities and motion content.' },
   { icon: 'clap', name: 'Production Crew', role: 'Video & Photography', line: 'In-house filming setup with professional lighting, audio and editing. Reels, ad films, product shoots and brand documentaries, all done internally.' },
   { icon: 'chart', name: 'Ads & SEO Unit', role: 'Performance Marketing', line: 'Google and Meta certified team managing ₹2Cr+ in ad spend. Data-driven decisions, A/B testing and constant optimisation for maximum ROAS.' },
@@ -69,13 +71,10 @@ export const bigNumbers = [
  * Add more by dropping a file there and listing it here; a missing file is simply skipped.
  */
 export const gallery = [
-  { file: 'office/team-on-the-road.webp', alt: 'Team VSM on the road' },
   { file: 'office/noida-office-door.webp', alt: 'VSM Marketing, Noida office: H-207, Sector 63' },
-  { file: 'office/team-noida.webp', alt: 'The VSM team at the Noida office' },
   { file: 'office/production-floor.webp', alt: 'Production floor at the VSM Meerut office' },
   { file: 'office/team-at-work.webp', alt: 'The team at work in Sector 63, Noida' },
   { file: 'office/client-consultation.webp', alt: 'Client consultation at VSM Marketing' },
-  { file: 'office/employee-of-the-month.webp', alt: 'Employee of the Month award at VSM Scholars' },
   { file: 'office/noida-workspace.webp', alt: 'Workspace at the VSM Noida office' },
 ];
 
@@ -98,7 +97,7 @@ export const showcase: Showcase[] = [
 ];
 
 /** Reels shown on the homepage. One short, compressed clip each (npm run media). */
-export const reels = [
+export const reels: { file: string; client: string; tag: string; href?: string }[] = [
   // Client page reels: drop the mp4 in media-raw/ with this exact name and run `npm run media`.
   // A reel whose file is missing is simply skipped, so these appear automatically once added.
   { file: 'domin8-reel.mp4', client: 'Domin8 Gym', tag: 'Gym launch reel · Meerut' },
@@ -112,7 +111,6 @@ export const reels = [
   { file: 'rkgit-reel-2.mp4', client: 'RKGIT Ghaziabad', tag: 'GESET 2026 event' },
   { file: 'chicago-pizza-reel.mp4', client: 'Chicago Pizza', tag: 'Food reel · Meerut' },
   { file: 'chicago-pizza-reel-2.mp4', client: 'Chicago Pizza', tag: 'Outlet launch · Meerut' },
-  { file: 'vsm-celebration-reel.mp4', client: 'VSM Marketing', href: '/studio/', tag: 'Team celebration at our office' },
 
 ];
 
@@ -132,9 +130,7 @@ export const promise = [
 
 export const brands = [
   'Domin8 Gym', 'Detailing Mafia', 'ASR Super Franchise', 'Millennium Kids School', 'Crystal Group', 'RKGIT Ghaziabad',
-  'Chicago Pizza', 'IIDE', 'Hotel Quivira', 'Pushpdeep Collection', 'Deesha Couture', 'Trackonn India',
-  'ORAM Jewellers', 'Gulshan Jewellers', 'GR Group', 'Revolt Lithium', 'Khanna Opticians', 'Sight Care Centre',
-  'Vertex Polymers', 'Janta Timbers', 'Taruvan',
+  'Chicago Pizza', 'IIDE', 'Hotel Quivira', 'ORAM Jewellers', 'Bhardwaj Designs', 'Slot',
 ]
 
 export interface Step { title: string; when: string; detail: string }

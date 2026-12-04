@@ -28,8 +28,8 @@ export const cities: City[] = [
   },
   {
     slug: 'digital-marketing-agency-delhi', city: 'Delhi', area: 'Delhi NCR',
-    intro: 'For Delhi brands we bring a small-team agency with a full in-house production crew: reels, ads, SEO and websites, without big-agency layers or retainers you can\'t exit. Trackonn India in Karol Bagh is one of our Delhi clients.',
-    why: ['Delhi NCR shoots from our Noida branch', 'Delhi client: Trackonn India, Karol Bagh', 'Flat monthly pricing, no lock-in', 'Founders on every account'],
+    intro: 'For Delhi brands we bring a small-team agency with a full in-house production crew: reels, ads, SEO and websites, without big-agency layers or retainers you can\'t exit. ASR Super, a doorstep car wash franchise based in Dwarka, works with us.',
+    why: ['Delhi NCR shoots from our Noida branch', 'Delhi client: ASR Super Franchise, Dwarka', 'Flat monthly pricing, no lock-in', 'Founders on every account'],
     industries: ['Wholesale & retail markets', 'Fashion & apparel', 'Restaurants & cloud kitchens', 'Healthcare', 'Education', 'D2C brands'],
     nearby: ['East Delhi', 'Karol Bagh', 'Chandni Chowk', 'Lajpat Nagar', 'Gurugram'],
     faqs: [['Do you work with Delhi businesses?', 'Yes. Our Noida team covers Delhi NCR for meetings and shoots.'], ['Are you cheaper than Delhi agencies?', 'Our plans start at ₹12,000 + GST a month with no lock-in, which is usually well below big-agency retainers.'], ['Do you handle wholesale markets?', 'Yes. Trackonn India, a Karol Bagh clothing wholesaler, runs reels with us.']],

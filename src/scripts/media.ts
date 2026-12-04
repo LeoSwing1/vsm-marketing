@@ -1,8 +1,8 @@
 /**
  * Media slots. Drop files into /public/media with the names set in src/content/site.ts:
- *   <figure class="media" data-src="media/pushpdeep-1.mp4">  -> muted looping video
+ *   <figure class="media" data-src="media/domin8-reel.mp4">  -> muted looping video
  *   <figure class="media" data-src="media/team.jpg">         -> image
- *   <li data-logo="media/logos/taruvan.svg">Taruvan</li>     -> logo replaces the name once it loads
+ *   <li data-logo="media/logos/oram.svg">ORAM Jewellers</li>     -> logo replaces the name once it loads
  * A missing file keeps the designed poster / text, so the layout never breaks.
  */
 /** Visitors on data saver or a slow connection get photos only: no reels are downloaded for them. */

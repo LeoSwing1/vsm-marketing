@@ -59,10 +59,7 @@ export const site: Site = {
   clients: [
     { name: 'Domin8 Gym' }, { name: 'Detailing Mafia' }, { name: 'ASR Super Franchise' }, { name: 'Millennium Kids School', logo: 'logos/millennium-kids.svg' },
     { name: 'Crystal Group' }, { name: 'RKGIT Ghaziabad', logo: 'logos/rkgit.svg' }, { name: 'Chicago Pizza' }, { name: 'IIDE' },
-    { name: 'Hotel Quivira' }, { name: 'Pushpdeep Collection' }, { name: 'Deesha Couture' }, { name: 'Trackonn India', logo: 'logos/trackonn.svg' },
-    { name: 'ORAM Jewellers', logo: 'logos/oram.svg' }, { name: 'Gulshan Jewellers' }, { name: 'GR Group' }, { name: 'Revolt Lithium' },
-    { name: 'Khanna Opticians', logo: 'logos/khanna-opticians.svg' }, { name: 'Sight Care Centre', logo: 'logos/sight-care.svg' },
-    { name: 'Vertex Polymers', logo: 'logos/vertex.svg' }, { name: 'Janta Timbers', logo: 'logos/janta-timbers.svg' }, { name: 'Taruvan', logo: 'logos/taruvan.svg' },
+    { name: 'Hotel Quivira' }, { name: 'ORAM Jewellers', logo: 'logos/oram.svg' }, { name: 'Bhardwaj Designs' }, { name: 'Slot' },
   ],
   services: [
     {

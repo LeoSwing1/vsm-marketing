@@ -40,8 +40,7 @@ export const GET: APIRoute = async () => {
   const workVideos = videos.filter((v) => showcase.some((c) => c.reel === v.file));
 
   const teamImgs: Img[] = [
-    ...(hasMedia('team/founders.webp') ? [{ loc: mediaUrl('team/founders.webp'), title: 'Vishant Malik and Sushant Malik, co-founders of VSM Marketing' }] : []),
-    ...team.filter((m) => 'photo' in m && m.photo && hasMedia(m.photo)).map((m) => ({ loc: mediaUrl((m as { photo: string }).photo), title: `${m.name}, ${m.role}, VSM Marketing` })),
+    ...team.filter((m) => m.photo && hasMedia(m.photo)).map((m) => ({ loc: mediaUrl(m.photo!), title: `${m.name}, ${m.role}, VSM Marketing` })),
   ];
   const officeImgs: Img[] = gallery.filter((g) => hasMedia(g.file)).map((g) => ({ loc: mediaUrl(g.file), title: g.alt }));
 

@@ -1,10 +1,12 @@
 ---
-import { getSite, media } from '../lib/content';
+import { getSite, hasMedia, media } from '../lib/content';
 const { clients } = await getSite();
+// only ask for a logo file that exists (as .svg or the .webp `npm run media` makes); otherwise the name shows
+const logo = (f?: string) => (f && (hasMedia(f) || hasMedia(f.replace(/\.svg$/, '.webp'))) ? media(hasMedia(f) ? f : f.replace(/\.svg$/, '.webp')) : undefined);
 ---
 <div class="marquee" aria-label="Brands we have worked with">
   <div class="marquee-track" data-marquee>
-    {clients.map((c) => <span data-logo={c.logo ? media(c.logo) : undefined}>{c.name}</span>)}
-    {clients.map((c) => <span aria-hidden="true" data-logo={c.logo ? media(c.logo) : undefined}>{c.name}</span>)}
+    {clients.map((c) => <span data-logo={logo(c.logo)}>{c.name}</span>)}
+    {clients.map((c) => <span aria-hidden="true" data-logo={logo(c.logo)}>{c.name}</span>)}
   </div>
 </div>

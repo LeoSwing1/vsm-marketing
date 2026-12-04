@@ -7,12 +7,6 @@ import { media, hasMedia } from '../lib/content';
   <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <p class="eyebrow"><span class="dot"></span>Founders & team</p>
   <h2 class="big-h split" style="margin:28px 0 60px">The people behind<br><em>the noise.</em></h2>
-  {hasMedia('team/founders.webp') && (
-    <figure class="founders-photo">
-      <img src={media('team/founders.webp')} alt="Vishant Malik and Sushant Malik, co-founders of VSM Marketing" loading="lazy" decoding="async" width="1000" height="1116" />
-      <figcaption><b>Vishant Malik &amp; Sushant Malik</b><span>Co-founders, VSM Marketing. Started in Meerut in 2021.</span></figcaption>
-    </figure>
-  )}
   <div class="team-grid">
     {team.map((m) => (
       <article class:list={['member', { founder: m.founder }]} data-tilt-card>
