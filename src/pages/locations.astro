@@ -1,0 +1,12 @@
+---
+/** /locations/ — hub for every city and city+service page, linked from the main menu on every page. */
+import Base from '../layouts/Base.astro';
+import SubHero from '../components/SubHero.astro';
+import AreaLinks from '../components/AreaLinks.astro';
+import ContactBand from '../components/ContactBand.astro';
+---
+<Base title="Locations: Digital Marketing in Meerut, Noida, Ghaziabad & Delhi | VSM" description="VSM Marketing serves Meerut, Noida, Ghaziabad and Delhi. Find our digital marketing, SEO, social media, website and app development pages for your city." keywords="digital marketing agency in Meerut, digital marketing agency in Noida, digital marketing agency in Ghaziabad, digital marketing agency in Delhi, SEO company Meerut, SEO company Noida, VSM Marketing locations">
+  <SubHero crumb={[{ label: 'Home', href: '/' }, { label: 'Locations' }]} lead="Offices in Meerut and Noida, with clients across Ghaziabad and Delhi NCR. Pick your city.">Our <em>locations</em></SubHero>
+  <AreaLinks />
+  <ContactBand n="—" />
+</Base>

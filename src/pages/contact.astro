@@ -1,4 +1,5 @@
 ---
+import AreaLinks from '../components/AreaLinks.astro';
 import Base from '../layouts/Base.astro';
 import SubHero from '../components/SubHero.astro';
 import Faq from '../components/Faq.astro';
@@ -51,6 +52,7 @@ const s = await getSite();
       </div>
     </div>
   </section>
+  <AreaLinks />
   <Faq items={s.faqs} dark n="—" />
   <section class="section-pad map-section">
     <div class="section-heading"><div><p class="eyebrow">Visit us</p><h2 class="big-h">Two offices, <em>one crew.</em></h2></div><a class="under-link" href={s.gmb} target="_blank" rel="noopener" data-track="gmb_open">Google Business Profile <i>↗</i></a></div>

@@ -1,4 +1,5 @@
 ---
+import AreaLinks from '../../components/AreaLinks.astro';
 import { fitDescription } from '../../lib/seo';
 import Base from '../../layouts/Base.astro';
 import SubHero from '../../components/SubHero.astro';
@@ -71,6 +72,7 @@ const d = deep[s.slug];
       <div class="project-grid">{proof.map((c) => <ClientCard c={c} />)}</div>
     </section>
   )}
+  <AreaLinks />
   <Faq items={s.faqs.map(([q, a]) => ({ q, a }))} title="Common questions, answered." dark n={s.n} />
   <section class="section-pad">
     <p class="eyebrow">Also from VSM</p>

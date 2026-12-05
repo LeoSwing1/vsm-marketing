@@ -1,6 +1,6 @@
 ---
 const path = Astro.url.pathname;
-const nav: [string, string][] = [['Studio', '/studio/'], ['Work', '/work/'], ['Services', '/services/'], ['Pricing', '/#pricing'], ['Journal', '/journal/'], ['Contact', '/contact/']];
+const nav: [string, string][] = [['Studio', '/studio/'], ['Work', '/work/'], ['Services', '/services/'], ['Pricing', '/#pricing'], ['Locations', '/locations/'], ['Journal', '/journal/'], ['Contact', '/contact/']];
 const current = (href: string) => (href.length > 2 && !href.includes('#') && path.startsWith(href) ? 'page' : undefined);
 ---
 <header class="site-header" id="top">

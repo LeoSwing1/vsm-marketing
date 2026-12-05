@@ -1,0 +1,35 @@
+---
+/**
+ * "Areas we serve": in-content links from every key page to every city and city+service page,
+ * so Google finds and connects them (footer links alone count for less). `current` hides the page you are on.
+ */
+import { cities } from '../content/cities';
+import { localServices } from '../content/localServices';
+import { getSite } from '../lib/content';
+interface Props { current?: string; city?: string }
+const { current, city } = Astro.props;
+const site = await getSite();
+const svcName = (slug: string) => site.services.find((s) => s.slug === slug)?.name ?? slug;
+const groups = cities.map((c) => ({
+  city: c.city,
+  main: { href: `/${c.slug}/`, label: `Digital marketing agency in ${c.city}` },
+  more: localServices.filter((l) => l.city === c.city).map((l) => ({ href: `/${l.slug}/`, label: `${svcName(l.service)} in ${l.city}` })),
+}));
+// the visitor's own city first
+groups.sort((a, b) => (a.city === city ? -1 : b.city === city ? 1 : 0));
+---
+<section class="area-links" aria-labelledby="areas-title">
+  <p class="eyebrow">Areas we serve</p>
+  <h2 id="areas-title">Digital marketing across <em>Meerut, Noida, Ghaziabad & Delhi.</em></h2>
+  <div class="area-grid">
+    {groups.map((g) => (
+      <div class="area-col">
+        <h3>{g.city}</h3>
+        <ul>
+          {[g.main, ...g.more].filter((l) => l.href !== current).map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          {current === g.main.href && <li class="here">You are here</li>}
+        </ul>
+      </div>
+    ))}
+  </div>
+</section>

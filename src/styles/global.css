@@ -892,3 +892,15 @@ html.is-navigating .reel-track { animation-play-state: paused; }
 .html-sitemap ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .html-sitemap a { color: var(--muted); text-decoration: none; }
 .html-sitemap a:hover { color: var(--orange); }
+/* "Areas we serve" in-content location links */
+.area-links { padding: 90px 5vw; border-top: 1px solid var(--line); }
+.area-links h2 { font-size: clamp(30px, 4vw, 54px); letter-spacing: -.05em; line-height: 1.05; margin: 14px 0 44px; max-width: 900px; }
+.area-links h2 em { font-family: var(--serif); font-weight: 400; }
+.area-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+.area-col h3 { font-size: 20px; letter-spacing: -.02em; margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.area-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+.area-col a { color: var(--muted); text-decoration: none; font-size: 15px; }
+.area-col a:hover { color: var(--orange); }
+.area-col .here { font: 11px var(--mono); color: var(--orange); text-transform: uppercase; letter-spacing: .06em; }
+@media (max-width: 900px) { .area-grid { grid-template-columns: 1fr 1fr; } .area-links { padding: 64px 6vw; } }
+@media (max-width: 520px) { .area-grid { grid-template-columns: 1fr; } }

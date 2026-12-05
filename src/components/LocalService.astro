@@ -1,4 +1,5 @@
 ---
+import AreaLinks from './AreaLinks.astro';
 import Base from '../layouts/Base.astro';
 import SubHero from './SubHero.astro';
 import Faq from './Faq.astro';
@@ -60,6 +61,7 @@ const schema = {
     </div>
   </section>
 
+  <AreaLinks current={`/${p.slug}/`} city={p.city} />
   <Faq items={p.faqs.map(([q, a]) => ({ q, a }))} title={`${svc.name} in ${p.city}: questions, answered.`} dark n="—" />
   <ContactBand n="—" />
 </Base>

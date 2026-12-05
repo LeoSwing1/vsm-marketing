@@ -1,4 +1,5 @@
 ---
+import AreaLinks from '../components/AreaLinks.astro';
 import Base from '../layouts/Base.astro';
 import WorkGrid from '../components/WorkGrid.astro';
 import ServiceList from '../components/ServiceList.astro';
@@ -106,6 +107,7 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
   <Pricing />
   <Reviews />
   <NotesFromStudio />
+  <AreaLinks />
   <Faq items={s.faqs} />
   <ContactBand />
 </Base>
