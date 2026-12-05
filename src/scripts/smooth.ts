@@ -17,8 +17,21 @@ export function initSmooth(): Lenis | null {
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((time) => lenis!.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);
-  document.addEventListener('astro:after-swap', () => { lenis!.scrollTo(0, { immediate: true }); lenis!.resize(); });
+  document.addEventListener('astro:after-swap', () => { if (!location.hash) lenis!.scrollTo(0, { immediate: true }); lenis!.resize(); });
   return lenis;
 }
 
 export const smooth = () => lenis;
+
+/** Links like /#pricing or /#competitor-analysis: once the page is ready, jump to that section (with or without smooth scroll). */
+export function scrollToHash(): void {
+  if (!location.hash || location.hash.length < 2) return;
+  let el: Element | null = null;
+  // tolerate a trailing slash or spaces, e.g. /#locations/ or /#pricing/
+  const id = decodeURIComponent(location.hash.slice(1)).replace(/\/+$/, '').trim();
+  if (!id) return;
+  el = document.getElementById(id);
+  if (!el) return;
+  if (lenis) { lenis.resize(); lenis.scrollTo(el as HTMLElement, { immediate: true, offset: -80, force: true }); }
+  else { const y = el.getBoundingClientRect().top + scrollY - 80; scrollTo({ top: y, behavior: 'instant' as ScrollBehavior }); }
+}

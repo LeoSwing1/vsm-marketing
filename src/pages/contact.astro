@@ -48,7 +48,7 @@ const s = await getSite();
       </form>
       <div class="done" id="done" role="status" hidden>
         <p id="donemsg">Got it. We'll call you within business hours.</p>
-        <a class="pill-button" id="walink" href="#" target="_blank" rel="noopener" data-track="whatsapp_after_form">Also message us on WhatsApp <i>↗</i></a>
+        <a class="pill-button" id="walink" href={`https://wa.me/${s.whatsapp}`} target="_blank" rel="noopener" data-track="whatsapp_after_form">Also message us on WhatsApp <i>↗</i></a>
       </div>
     </div>
   </section>

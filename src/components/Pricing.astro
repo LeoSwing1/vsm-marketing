@@ -1,10 +1,12 @@
 ---
 import { getSite } from '../lib/content';
 const { plans } = await getSite();
+interface Props { eyebrow?: string }
+const { eyebrow = '06 / Clear monthly packages' } = Astro.props;
 ---
 <section class="pricing-section section-pad" id="pricing">
   <div class="section-heading">
-    <div><p class="eyebrow">06 / Clear monthly packages</p><h2 class="big-h split">Simple plans.<br><em>Serious momentum.</em></h2></div>
+    <div><p class="eyebrow">{eyebrow}</p><h2 class="big-h split">Simple plans.<br><em>Serious momentum.</em></h2></div>
     <p class="section-aside">Monthly, no lock-in. Ad spend is paid by you directly to Meta or Google; we take no commission on it.</p>
   </div>
   <div class="pricing-grid">

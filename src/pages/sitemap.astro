@@ -9,7 +9,7 @@ import { localServices } from '../content/localServices';
 import { notes } from '../content/notes';
 const site = await getSite();
 const groups: { title: string; links: { label: string; href: string }[] }[] = [
-  { title: 'Main pages', links: [{ label: 'Home', href: '/' }, { label: 'Studio', href: '/studio/' }, { label: 'Work', href: '/work/' }, { label: 'Services', href: '/services/' }, { label: 'Locations', href: '/locations/' }, { label: 'Journal', href: '/journal/' }, { label: 'Contact', href: '/contact/' }] },
+  { title: 'Main pages', links: [{ label: 'Home', href: '/' }, { label: 'Studio', href: '/studio/' }, { label: 'Work', href: '/work/' }, { label: 'Services', href: '/services/' }, { label: 'Pricing', href: '/pricing/' }, { label: 'Locations', href: '/locations/' }, { label: 'Journal', href: '/journal/' }, { label: 'Contact', href: '/contact/' }] },
   ...site.services.map((s) => ({ title: s.name, links: [{ label: `${s.name} overview`, href: `/services/${s.slug}/` }, ...(topics[s.slug] ?? []).map((t) => ({ label: t.name, href: `/services/${s.slug}/${t.slug}/` }))] })),
   { title: 'Digital marketing by city', links: cities.map((c) => ({ label: `Digital marketing agency in ${c.city}`, href: `/${c.slug}/` })) },
   { title: 'Services by city', links: localServices.map((l) => ({ label: l.title.split(' | ')[0], href: `/${l.slug}/` })) },

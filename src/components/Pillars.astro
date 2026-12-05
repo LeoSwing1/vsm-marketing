@@ -3,5 +3,5 @@ import { pillars } from '../content/extra';
 ---
 <section class="pillars" aria-labelledby="framework-title">
   <p class="pillars-title" id="framework-title">The VSM growth framework</p>
-  {pillars.map((p, i) => <a class="pillar" href={['#work', '#services', '#pricing'][i]}><small>0{i + 1} / {p.kicker}</small><h2>{p.name}</h2><p>{p.line}</p></a>)}
+  {pillars.map((p, i) => <a class="pillar" href={['/work/', '/services/', '/pricing/'][i]}><small>0{i + 1} / {p.kicker}</small><h2>{p.name}</h2><p>{p.line}</p></a>)}
 </section>

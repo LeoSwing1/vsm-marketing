@@ -1,0 +1,28 @@
+---
+/** /pricing/ — the monthly plans as their own page (the menu links here; the homepage keeps its pricing section too). */
+import Base from '../layouts/Base.astro';
+import SubHero from '../components/SubHero.astro';
+import Pricing from '../components/Pricing.astro';
+import Faq from '../components/Faq.astro';
+import AreaLinks from '../components/AreaLinks.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { getSite } from '../lib/content';
+const s = await getSite();
+const faqs = [
+  { q: 'Is GST included in the plan price?', a: 'No. All plans are monthly and shown before GST.' },
+  { q: 'Is there a lock-in period?', a: 'No. Plans run month to month and you can stop with notice before the next cycle.' },
+  { q: 'Is the ad budget part of the fee?', a: 'No. You pay Meta or Google directly for ad spend. Our fee covers management only, with no commission on spend.' },
+  { q: 'Can I get a custom plan?', a: 'Yes. Websites, apps, brand films and PR are quoted separately, and plans can be mixed for your goals.' },
+];
+const schema = {
+  '@context': 'https://schema.org', '@type': 'OfferCatalog', name: 'VSM Marketing monthly plans', url: 'https://vsmgrowth.com/pricing/',
+  itemListElement: s.plans.map((p) => ({ '@type': 'Offer', name: p.name, description: p.blurb, priceCurrency: 'INR', price: String(p.price).replace(/[^0-9]/g, ''), seller: { '@id': 'https://vsmgrowth.com/#org' } })),
+};
+---
+<Base title="Digital Marketing Packages & Pricing | VSM Marketing" description="VSM Marketing monthly plans for social media, reels, Meta Ads and SEO in Meerut, Noida & Delhi. Clear prices, no lock-in, no commission on ad spend." keywords="digital marketing packages, digital marketing pricing Meerut, social media marketing packages Noida, SEO packages Delhi, Meta Ads management cost, VSM Marketing pricing" schema={schema}>
+  <SubHero crumb={[{ label: 'Home', href: '/' }, { label: 'Pricing' }]} lead="Monthly plans with clear deliverables. No lock-in, and no commission on your ad spend.">Simple <em>pricing.</em></SubHero>
+  <Pricing eyebrow="Monthly plans" />
+  <Faq items={faqs} title="Pricing questions, answered." dark n="—" />
+  <AreaLinks />
+  <ContactBand n="—" />
+</Base>

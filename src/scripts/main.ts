@@ -8,7 +8,7 @@ import { initLeadForm } from './form';
 import { bindTracking, pageView } from './analytics';
 import type { Hero3D } from './hero3d';
 import { runSplash } from './splash';
-import { initSmooth } from './smooth';
+import { initSmooth, scrollToHash } from './smooth';
 import { bindPageLoader, hidePageLoader } from './pageLoader';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -56,6 +56,7 @@ async function init() {
   if (splashing) hero?.gather();
   cleanups.push(initMotion({ onHeroScroll: (p) => hero?.setScroll(p), skipHeroIntro: !!intro }));
   ScrollTrigger.refresh();
+  scrollToHash();
   hidePageLoader();
 }
 

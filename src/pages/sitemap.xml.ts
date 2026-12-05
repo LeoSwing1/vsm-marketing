@@ -52,6 +52,7 @@ export const GET: APIRoute = async () => {
     ...cities.map((c): Entry => ({ path: `/${c.slug}/`, priority: 0.9, changefreq: 'monthly' })),
     ...localServices.map((l): Entry => ({ path: `/${l.slug}/`, priority: 0.9, changefreq: 'monthly' })),
     { path: '/locations/', priority: 0.9, changefreq: 'monthly' },
+    { path: '/pricing/', priority: 0.8, changefreq: 'monthly' },
     { path: '/work/', priority: 0.8, changefreq: 'weekly', videos: workVideos },
     { path: '/studio/', priority: 0.8, changefreq: 'monthly', images: [...teamImgs, ...officeImgs] },
     { path: '/contact/', priority: 0.8, changefreq: 'yearly' },

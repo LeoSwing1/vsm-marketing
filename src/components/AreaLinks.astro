@@ -18,7 +18,7 @@ const groups = cities.map((c) => ({
 // the visitor's own city first
 groups.sort((a, b) => (a.city === city ? -1 : b.city === city ? 1 : 0));
 ---
-<section class="area-links" aria-labelledby="areas-title">
+<section class="area-links" id="locations" aria-labelledby="areas-title">
   <p class="eyebrow">Areas we serve</p>
   <h2 id="areas-title">Digital marketing across <em>Meerut, Noida, Ghaziabad & Delhi.</em></h2>
   <div class="area-grid">
