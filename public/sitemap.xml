@@ -1,9 +1,535 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://vsmgrowth.com/</loc></url>
-  <url><loc>https://vsmgrowth.com/services</loc></url>
-  <url><loc>https://vsmgrowth.com/work</loc></url>
-  <url><loc>https://vsmgrowth.com/studio</loc></url>
-  <url><loc>https://vsmgrowth.com/journal</loc></url>
-  <url><loc>https://vsmgrowth.com/contact</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://vsmgrowth.com/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image><image:loc>https://vsmgrowth.com/og-image.jpg</image:loc><image:title>VSM Marketing, digital marketing agency in Meerut &amp; Noida</image:title></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://vsmgrowth.com/media/domin8-reel.webp</video:thumbnail_loc>
+      <video:title>Domin8 Gym reel by VSM Marketing</video:title>
+      <video:description>Launch reels and Social media for Domin8 Gym, lifestyle fitness club in Meerut. Shot, edited and posted by VSM Marketing.</video:description>
+      <video:content_loc>https://vsmgrowth.com/media/domin8-reel.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-12-03</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:uploader info="https://vsmgrowth.com/studio/">VSM Marketing</video:uploader>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://vsmgrowth.com/media/detailing-mafia-reel.webp</video:thumbnail_loc>
+      <video:title>Detailing Mafia reel by VSM Marketing</video:title>
+      <video:description>Before / after reels and Customer reviews for Detailing Mafia, premium car detailing in Meerut. Shot, edited and posted by VSM Marketing.</video:description>
+      <video:content_loc>https://vsmgrowth.com/media/detailing-mafia-reel.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-12-03</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:uploader info="https://vsmgrowth.com/studio/">VSM Marketing</video:uploader>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://vsmgrowth.com/media/millennium-reel.webp</video:thumbnail_loc>
+      <video:title>Millennium Kids School reel by VSM Marketing</video:title>
+      <video:description>School tour reels and Event coverage for Millennium Kids School, pre-school &amp; school in Meerut. Shot, edited and posted by VSM Marketing.</video:description>
+      <video:content_loc>https://vsmgrowth.com/media/millennium-reel.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-12-03</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:uploader info="https://vsmgrowth.com/studio/">VSM Marketing</video:uploader>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://vsmgrowth.com/media/rkgit-reel.webp</video:thumbnail_loc>
+      <video:title>RKGIT Ghaziabad reel by VSM Marketing</video:title>
+      <video:description>Event films and Campus reels for RKGIT Ghaziabad, engineering &amp; management institute in Ghaziabad. Shot, edited and posted by VSM Marketing.</video:description>
+      <video:content_loc>https://vsmgrowth.com/media/rkgit-reel.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-12-03</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:uploader info="https://vsmgrowth.com/studio/">VSM Marketing</video:uploader>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://vsmgrowth.com/media/asr-super-reel.webp</video:thumbnail_loc>
+      <video:title>ASR Super Franchise reel by VSM Marketing</video:title>
+      <video:description>Service reels and Franchise marketing for ASR Super Franchise, doorstep car wash franchise in Delhi. Shot, edited and posted by VSM Marketing.</video:description>
+      <video:content_loc>https://vsmgrowth.com/media/asr-super-reel.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-12-03</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:uploader info="https://vsmgrowth.com/studio/">VSM Marketing</video:uploader>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://vsmgrowth.com/media/chicago-pizza-reel.webp</video:thumbnail_loc>
+      <video:title>Chicago Pizza reel by VSM Marketing</video:title>
+      <video:description>Food reels and Outlet launch for Chicago Pizza, pizza outlet in Meerut. Shot, edited and posted by VSM Marketing.</video:description>
+      <video:content_loc>https://vsmgrowth.com/media/chicago-pizza-reel.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-12-03</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:uploader info="https://vsmgrowth.com/studio/">VSM Marketing</video:uploader>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://vsmgrowth.com/media/detailing-mafia-reel-2.webp</video:thumbnail_loc>
+      <video:title>Detailing Mafia: Customer review · Meerut</video:title>
+      <video:description>Customer review · Meerut reel for Detailing Mafia, made by VSM Marketing's in-house video team.</video:description>
+      <video:content_loc>https://vsmgrowth.com/media/detailing-mafia-reel-2.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-12-03</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:uploader info="https://vsmgrowth.com/studio/">VSM Marketing</video:uploader>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://vsmgrowth.com/media/millennium-reel-2.webp</video:thumbnail_loc>
+      <video:title>Millennium Kids School: Dussehra celebration</video:title>
+      <video:description>Dussehra celebration reel for Millennium Kids School, made by VSM Marketing's in-house video team.</video:description>
+      <video:content_loc>https://vsmgrowth.com/media/millennium-reel-2.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-12-03</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:uploader info="https://vsmgrowth.com/studio/">VSM Marketing</video:uploader>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://vsmgrowth.com/media/rkgit-reel-2.webp</video:thumbnail_loc>
+      <video:title>RKGIT Ghaziabad: GESET 2026 event</video:title>
+      <video:description>GESET 2026 event reel for RKGIT Ghaziabad, made by VSM Marketing's in-house video team.</video:description>
+      <video:content_loc>https://vsmgrowth.com/media/rkgit-reel-2.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-12-03</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:uploader info="https://vsmgrowth.com/studio/">VSM Marketing</video:uploader>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://vsmgrowth.com/media/chicago-pizza-reel-2.webp</video:thumbnail_loc>
+      <video:title>Chicago Pizza: Outlet launch · Meerut</video:title>
+      <video:description>Outlet launch · Meerut reel for Chicago Pizza, made by VSM Marketing's in-house video team.</video:description>
+      <video:content_loc>https://vsmgrowth.com/media/chicago-pizza-reel-2.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-12-03</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:uploader info="https://vsmgrowth.com/studio/">VSM Marketing</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/services/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/services/social-media/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/services/meta-google-ads/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/services/seo/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/services/web-development/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/services/software-development/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/services/pr-reputation/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/services/social-media/reels-strategy/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/services/social-media/video-production/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/services/social-media/brand-films/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/services/social-media/product-shoots/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/services/social-media/content-calendar/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/services/social-media/community-management/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/services/meta-google-ads/meta-ads/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/services/meta-google-ads/google-ads/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/services/meta-google-ads/lead-generation/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/services/meta-google-ads/retargeting/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/services/meta-google-ads/whatsapp-funnels/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/services/seo/technical-seo/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/services/seo/local-seo/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/services/seo/keyword-strategy/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/services/seo/google-business-profile/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/services/web-development/landing-pages/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/services/web-development/e-commerce/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/services/web-development/web-design/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/services/web-development/performance/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/services/web-development/razorpay/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/services/software-development/web-apps/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/services/software-development/crm-dashboards/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/services/software-development/booking-systems/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/services/software-development/mobile-apps/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/services/software-development/automation/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/services/software-development/integrations/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/services/pr-reputation/media-coverage/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/services/pr-reputation/press-releases/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/services/pr-reputation/review-management/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/services/pr-reputation/authority-building/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/digital-marketing-agency-meerut/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/digital-marketing-agency-noida/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/digital-marketing-agency-ghaziabad/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/digital-marketing-agency-delhi/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/seo-company-meerut/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/seo-company-noida/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/website-development-company-meerut/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/website-development-company-noida/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/social-media-marketing-agency-meerut/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/social-media-marketing-agency-noida/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/app-development-company-meerut/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/app-development-company-noida/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/work/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://vsmgrowth.com/media/domin8-reel.webp</video:thumbnail_loc>
+      <video:title>Domin8 Gym reel by VSM Marketing</video:title>
+      <video:description>Launch reels and Social media for Domin8 Gym, lifestyle fitness club in Meerut. Shot, edited and posted by VSM Marketing.</video:description>
+      <video:content_loc>https://vsmgrowth.com/media/domin8-reel.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-12-03</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:uploader info="https://vsmgrowth.com/studio/">VSM Marketing</video:uploader>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://vsmgrowth.com/media/detailing-mafia-reel.webp</video:thumbnail_loc>
+      <video:title>Detailing Mafia reel by VSM Marketing</video:title>
+      <video:description>Before / after reels and Customer reviews for Detailing Mafia, premium car detailing in Meerut. Shot, edited and posted by VSM Marketing.</video:description>
+      <video:content_loc>https://vsmgrowth.com/media/detailing-mafia-reel.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-12-03</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:uploader info="https://vsmgrowth.com/studio/">VSM Marketing</video:uploader>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://vsmgrowth.com/media/millennium-reel.webp</video:thumbnail_loc>
+      <video:title>Millennium Kids School reel by VSM Marketing</video:title>
+      <video:description>School tour reels and Event coverage for Millennium Kids School, pre-school &amp; school in Meerut. Shot, edited and posted by VSM Marketing.</video:description>
+      <video:content_loc>https://vsmgrowth.com/media/millennium-reel.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-12-03</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:uploader info="https://vsmgrowth.com/studio/">VSM Marketing</video:uploader>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://vsmgrowth.com/media/rkgit-reel.webp</video:thumbnail_loc>
+      <video:title>RKGIT Ghaziabad reel by VSM Marketing</video:title>
+      <video:description>Event films and Campus reels for RKGIT Ghaziabad, engineering &amp; management institute in Ghaziabad. Shot, edited and posted by VSM Marketing.</video:description>
+      <video:content_loc>https://vsmgrowth.com/media/rkgit-reel.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-12-03</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:uploader info="https://vsmgrowth.com/studio/">VSM Marketing</video:uploader>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://vsmgrowth.com/media/asr-super-reel.webp</video:thumbnail_loc>
+      <video:title>ASR Super Franchise reel by VSM Marketing</video:title>
+      <video:description>Service reels and Franchise marketing for ASR Super Franchise, doorstep car wash franchise in Delhi. Shot, edited and posted by VSM Marketing.</video:description>
+      <video:content_loc>https://vsmgrowth.com/media/asr-super-reel.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-12-03</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:uploader info="https://vsmgrowth.com/studio/">VSM Marketing</video:uploader>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://vsmgrowth.com/media/chicago-pizza-reel.webp</video:thumbnail_loc>
+      <video:title>Chicago Pizza reel by VSM Marketing</video:title>
+      <video:description>Food reels and Outlet launch for Chicago Pizza, pizza outlet in Meerut. Shot, edited and posted by VSM Marketing.</video:description>
+      <video:content_loc>https://vsmgrowth.com/media/chicago-pizza-reel.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-12-03</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:uploader info="https://vsmgrowth.com/studio/">VSM Marketing</video:uploader>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/studio/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://vsmgrowth.com/media/office/noida-office-door.webp</image:loc><image:title>VSM Marketing, Noida office: H-207, Sector 63</image:title></image:image>
+    <image:image><image:loc>https://vsmgrowth.com/media/office/production-floor.webp</image:loc><image:title>Production floor at the VSM Meerut office</image:title></image:image>
+    <image:image><image:loc>https://vsmgrowth.com/media/office/team-at-work.webp</image:loc><image:title>The team at work in Sector 63, Noida</image:title></image:image>
+    <image:image><image:loc>https://vsmgrowth.com/media/office/client-consultation.webp</image:loc><image:title>Client consultation at VSM Marketing</image:title></image:image>
+    <image:image><image:loc>https://vsmgrowth.com/media/office/noida-workspace.webp</image:loc><image:title>Workspace at the VSM Noida office</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/contact/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/journal/</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/journal/reel-hooks-that-bring-walk-ins/</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/journal/google-maps-ranking-checklist/</loc>
+    <lastmod>2026-10-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/journal/meta-ads-on-a-local-budget/</loc>
+    <lastmod>2026-10-14</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/sitemap/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/privacy-policy/</loc>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/refund-policy/</loc>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://vsmgrowth.com/terms/</loc>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
 </urlset>
