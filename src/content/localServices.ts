@@ -111,9 +111,9 @@ export const localServices: LocalService[] = [
   },
   {
     slug: 'social-media-marketing-agency-noida', service: 'social-media', city: 'Noida',
-    title: 'Social Media Marketing Agency in Noida | Reels | VSM',
+    title: 'Social Media Marketing Agency in Noida | VSM MARKETING',
     h1: ['Social media agency', 'in Noida.'],
-    description: 'Social media marketing agency in Noida for brands, startups and B2B: Instagram reels, LinkedIn content, shoots and community management. Office in Sector 63.',
+    description: 'VSM Marketing is a Social Media Marketing Agency in Noida and Social Media Agency in India helping brands grow with creative, data-driven strategies.',
     intro: 'In Noida, social media has to work for two audiences: local customers on Instagram, and decision-makers on LinkedIn. Our Sector 63 team plans both, shoots reels at your office or store, and writes LinkedIn posts that make founders and companies look as good as they are.',
     get: [
       ['Instagram reels and posts', 'Shot at your office, store or site, edited by our in-house team.'],

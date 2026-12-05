@@ -31,7 +31,7 @@ const schema = {
   ],
 };
 ---
-<Base title={`Best Digital Marketing Agency in ${c.city} | VSM Marketing`} description={`VSM Marketing is a digital marketing agency in ${c.area}: Meta Ads, SEO, social media, reels, websites and software. 4.9★ on Google, plans from ₹12,000/month.`} keywords={`digital marketing agency in ${c.city}, best digital marketing agency in ${c.city}, social media marketing ${c.city}, SEO company ${c.city}, Meta Ads ${c.city}, website development ${c.city}, VSM Marketing`} schema={schema}>
+<Base title={c.title ?? `Best Digital Marketing Agency in ${c.city} | VSM Marketing`} description={c.description ?? `VSM Marketing is a digital marketing agency in ${c.area}: Meta Ads, SEO, social media, reels, websites and software. 4.9★ on Google, plans from ₹12,000/month.`} keywords={`digital marketing agency in ${c.city}, best digital marketing agency in ${c.city}, social media marketing ${c.city}, SEO company ${c.city}, Meta Ads ${c.city}, website development ${c.city}, VSM Marketing`} schema={schema}>
   <SubHero crumb={[{ label: 'Home', href: '/' }, { label: 'Services', href: '/services/' }, { label: `Digital marketing in ${c.city}` }]} lead={c.intro} cta={{ label: `Book a free audit in ${c.city}`, href: `/contact/?industry=${encodeURIComponent(c.city)}` }}>Digital marketing<br>agency in <em>{c.city}.</em></SubHero>
   <section class="section-pad">
     <div class="intro-grid" style="margin-top:0">

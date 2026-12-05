@@ -1,5 +1,8 @@
 /** Local landing pages for "digital marketing agency in <city>" searches. Each has its own copy, not a template swap. */
-export interface City { slug: string; city: string; area: string; office?: 'Meerut' | 'Noida'; intro: string; why: string[]; industries: string[]; nearby: string[]; faqs: [string, string][] }
+export interface City {
+  slug: string; city: string; area: string; office?: 'Meerut' | 'Noida'; intro: string; why: string[]; industries: string[]; nearby: string[]; faqs: [string, string][];
+  title?: string; description?: string;
+}
 
 export const cities: City[] = [
   {
@@ -12,6 +15,8 @@ export const cities: City[] = [
   },
   {
     slug: 'digital-marketing-agency-noida', city: 'Noida', area: 'Noida & Greater Noida', office: 'Noida',
+    title: 'Digital Marketing Agency in Noida | VSM MARKETING',
+    description: 'VSM Marketing is a Digital Marketing Agency in Noida specializing in seo, smo, ppc, content marketing, web design and development services.',
     intro: 'Our Noida branch at H-207, Sector 63 works with retail brands, clinics, startups and B2B companies across Noida and Greater Noida, with the same in-house crew and the same flat, transparent pricing.',
     why: ['Branch office in Sector 63, Noida', 'Shoots across Noida sectors, Greater Noida and Noida Extension', 'B2B, IT and manufacturing experience alongside retail', 'Ads targeted by sector and pin code'],
     industries: ['Startups & IT services', 'Manufacturing & B2B', 'Real estate & builders', 'Clinics & diagnostics', 'Restaurants & cafes', 'Coaching institutes'],
