@@ -226,7 +226,7 @@ export const topics: Record<string, Topic[]> = {
       faqs: [['Can you connect any tool?', 'Most tools with an API or webhook, yes.'], ['What if an API changes?', 'Our care plans include monitoring and fixes.']],
     },
   ],
-  'pr-reputation': [
+  'pr-brand-reputation': [
     {
       slug: 'media-coverage', name: 'Media coverage', title: 'Get your story into the right publications',
       intro: 'Coverage in local and trade media builds trust faster than ads. We find the angle, write the pitch and reach the editors who cover your space.',

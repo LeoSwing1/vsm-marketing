@@ -214,7 +214,7 @@ export const deep: Record<string, Deep> = {
     kpis: ['Hours saved per week', 'Errors and missed follow-ups', 'Daily active users in the team', 'Load time and uptime', 'Revenue tracked through the system'],
     tools: ['Next.js & Astro', 'TypeScript', 'Supabase / Postgres', 'Vercel & Cloudflare', 'Razorpay & WhatsApp API'],
   },
-  'pr-reputation': {
+  'pr-brand-reputation': {
     intro: 'People Google you before they call you. PR and reputation work makes sure what they find is recent, credible and in your favour, from local news to your review replies.',
     idealFor: ['Founders building a personal brand', 'Businesses with a few bad reviews', 'Launches, events and milestones', 'Brands entering a new city'],
     steps: [

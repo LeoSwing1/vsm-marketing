@@ -53,8 +53,12 @@ export const site: Site = {
     { name: 'Make & launch', line: 'Our crew scripts, shoots, edits and builds. You approve, it goes live.' },
     { name: 'Learn & scale', line: 'Reach, leads and spend in every report. Budget moves to whatever is working.' },
   ],
-  // Case-study pages are retired for now: client work is shown through `showcase` reels in extra.ts.
-  cases: [],
+  cases: [
+    { client: "Pushpdeep Collection", category: "Social Media", sector: "Beauty & Wellness", city: "Meerut", tone: "peach", result: "340% reach growth · 12× Reel views", challenge: "Launching a new Instagram presence from scratch", approach: ["Created 24 in-house Reels", "Location-targeted Meta Ads", "Google Business Profile optimisation"], outcome: "8K followers and 40% increase in walk-in traffic within 90 days", services: ["Social Media Marketing", "Meta Ads", "Google Business Profile"] },
+    { client: "Hotel Quivira", category: "Hospitality", sector: "Hospitality", city: "Meerut", tone: "blue", result: "5.2× ROAS · 85% more table bookings", challenge: "Increasing restaurant bookings through social media", approach: ["Chef-led and customer-reaction Reels", "Hyper-local Instagram and Google Ads"], outcome: "1.8M views in 60 days and 85% rise in restaurant bookings", services: ["Social Media Marketing", "Meta Ads", "Google Ads"] },
+    { client: "KQ Salon & Academy", category: "Lead Generation", sector: "Salon & Beauty", city: "Noida", tone: "pink", result: "200+ leads/month · ₹18 cost per lead", challenge: "Generating salon appointments and academy admissions", approach: ["Parallel campaigns for appointments and admissions", "Transformation Reels and career-focused ads"], outcome: "200+ enquiries per month and three-times course enrolments", services: ["Social Media Marketing", "Paid Ads"] },
+    { client: "Deesha Couture", category: "Social Media", sector: "Fashion", city: "Meerut", tone: "lime", result: "500K+ monthly reach · 4× DM enquiries", challenge: "Building engagement and DM enquiries", approach: ["Multi-phase Reel strategy with product close-ups", "Behind-the-scenes content and styling videos"], outcome: "Engagement rising from 3% to 22% and DM enquiries quadrupling", services: ["Social Media Marketing"] }
+  ],
 
   clients: [
     { name: 'Domin8 Gym' }, { name: 'Detailing Mafia' }, { name: 'ASR Super Franchise' }, { name: 'Millennium Kids School', logo: 'logos/millennium-kids.svg' },
@@ -113,7 +117,7 @@ export const site: Site = {
       faqs: [['What kind of software do you build?', 'Internal tools (CRM, attendance, payroll, inventory), customer apps (booking, ordering, portals) and dashboards that pull your numbers into one place.'], ['Web app or mobile app?', 'Most businesses start with a web app that installs on phones like an app (PWA). Native Android/iOS apps are possible when you need them.'], ['Who owns the code?', 'You do. Code, database and hosting accounts are in your name, with a written handover.']],
     },
     {
-      id: 'pr', slug: 'pr-reputation', n: '06', name: 'PR & Brand Reputation', short: 'PR',
+      id: 'pr', slug: 'pr-brand-reputation', n: '06', name: 'PR & Brand Reputation', short: 'PR',
       desc: 'Media placements, press releases and reputation management that make your brand the authority in its market.',
       line: 'Local press, a clean Google presence, and the right reply when a bad review lands.',
       tags: ['Media coverage', 'Press releases', 'Review management', 'Authority building'],

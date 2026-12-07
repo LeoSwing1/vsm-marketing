@@ -13,11 +13,13 @@
 /sitemap-0.xml /sitemap.xml 301
 
 /work/kq-salon/ /work 301
+/work/kq-salon-academy/ /work 301
 /work/nk-boutique/ /work 301
 /work/fitness-hub-gym/ /work 301
-/services/pr-brand-reputation/ /services 301
+/services/pr-brand-reputation/ /services/ 301
 /about/ / 301
 /scholars/ / 301
+/blog/ / 301
 
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
