@@ -62,7 +62,7 @@ export const site: Site = {
 
   clients: [
     { name: 'Domin8 Gym' }, { name: 'Detailing Mafia' }, { name: 'ASR Super Franchise' }, { name: 'Millennium Kids School', logo: 'logos/millennium-kids.svg' },
-    { name: 'Crystal Group' }, { name: 'RKGIT Ghaziabad', logo: 'logos/rkgit.svg' }, { name: 'Chicago Pizza' }, { name: 'IIDE' },
+    { name: 'Crystal Group' }, { name: 'RKGIT Ghaziabad', logo: 'logos/rkgit.svg' }, { name: 'Chicago Pizza' }, { name: 'ILD' },
     { name: 'Hotel Quivira' }, { name: 'ORAM Jewellers', logo: 'logos/oram.svg' }, { name: 'Bhardwaj Designs' }, { name: 'Slot' },
   ],
   services: [

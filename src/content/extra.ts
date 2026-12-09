@@ -130,7 +130,7 @@ export const promise = [
 
 export const brands = [
   'Domin8 Gym', 'Detailing Mafia', 'ASR Super Franchise', 'Millennium Kids School', 'Crystal Group', 'RKGIT Ghaziabad',
-  'Chicago Pizza', 'IIDE', 'Hotel Quivira', 'ORAM Jewellers', 'Bhardwaj Designs', 'Slot',
+  'Chicago Pizza', 'ILD', 'Hotel Quivira', 'ORAM Jewellers', 'Bhardwaj Designs', 'Slot',
 ]
 
 export interface Step { title: string; when: string; detail: string }
